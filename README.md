@@ -83,4 +83,28 @@ git diff main..solutions -- java-core/src/main
 | `security` | 6 | JWT, JWKS, ABAC, CORS/CSRF, m2m |
 | `system-design-katas` | 3 | лимитер, билеты, вопросы по дизайну |
 
-Чеклист: [PROGRESS.md](PROGRESS.md). PDF-тетради появятся в [docs/pdf](docs/pdf/README.md).
+Чеклист: [PROGRESS.md](PROGRESS.md).
+
+## PDF-тетради
+
+Оглавление: [docs/pdf/00-index.pdf](docs/pdf/00-index.pdf). Исходники тех же тетрадей лежат в [docs/src](docs/src).
+
+1. [Java Core и коллекции](docs/pdf/01-java-core.pdf)
+2. [Многопоточность](docs/pdf/02-concurrency.pdf)
+3. [JVM и сборка мусора](docs/pdf/03-jvm-gc.pdf)
+4. [Spring Core и Boot](docs/pdf/04-spring-core-boot.pdf)
+5. [Транзакции, JPA, Hibernate](docs/pdf/05-transactions-jpa.pdf)
+6. [SQL и PostgreSQL](docs/pdf/06-sql-postgresql.pdf)
+7. [REST, интеграции, идемпотентность, ретраи](docs/pdf/07-rest-integrations.pdf)
+8. [Тестирование](docs/pdf/08-testing.pdf)
+9. [Kafka, RabbitMQ, Redis Streams](docs/pdf/09-messaging-kafka-rabbit.pdf)
+10. [Кэширование и Redis](docs/pdf/10-caching-redis.pdf)
+11. [Объектные хранилища (S3, MinIO)](docs/pdf/11-object-storage-s3.pdf)
+12. [Микросервисы и распределённые системы](docs/pdf/12-microservices.pdf)
+13. [System Design, в том числе системы с AI](docs/pdf/13-system-design.pdf)
+14. [AI-инженерия: LLM API, RAG, агенты, MCP, Spring AI](docs/pdf/14-ai-engineering.pdf)
+15. [Наблюдаемость и DevOps](docs/pdf/15-observability-devops.pdf)
+16. [Безопасность и Spring Security](docs/pdf/16-security.pdf)
+17. [WebFlux, gRPC, React + TS, Kotlin](docs/pdf/17-extras.pdf)
+18. [Память в AI-системах](docs/pdf/18-ai-memory.pdf)
+19. [Современные AI-инструменты вне Java](docs/pdf/19-ai-tools.pdf)
