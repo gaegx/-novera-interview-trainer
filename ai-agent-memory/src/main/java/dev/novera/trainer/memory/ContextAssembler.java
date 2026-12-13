@@ -11,6 +11,9 @@ import java.util.List;
  */
 public final class ContextAssembler {
     public List<Message> assemble(ContextParts parts, int budget) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         if (budget <= 0) {
             throw new IllegalArgumentException("budget");
         }

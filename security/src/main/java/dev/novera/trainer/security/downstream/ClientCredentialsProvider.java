@@ -30,6 +30,9 @@ public class ClientCredentialsProvider {
     }
 
     public synchronized String bearer() {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         Instant refreshAt = clock.instant().plusSeconds(30);
         if (cached == null || !cached.expiresAt.isAfter(refreshAt)) {
             cached = request();

@@ -34,6 +34,9 @@ public final class TransactionalMessaging {
     }
 
     public void place(String orderId, long amount) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         inTransaction(connection -> {
             try (PreparedStatement statement = connection.prepareStatement(
                     "insert into outbox(id, amount, published) values (?, ?, false)")) {

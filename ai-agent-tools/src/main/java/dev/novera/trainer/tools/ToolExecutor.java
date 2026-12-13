@@ -21,6 +21,9 @@ public final class ToolExecutor {
     }
 
     public ToolObservation execute(ToolCall call) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         RuntimeException lastTransient = null;
         for (int attempt = 1; attempt <= maxAttempts; attempt++) {
             try {

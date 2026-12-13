@@ -14,6 +14,9 @@ public class AtomicSeatBooking {
 
     @Transactional
     public boolean book(long seatId, String userId) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         Gate.pass();
         return seats.claimAvailable(seatId, userId) == 1;
     }

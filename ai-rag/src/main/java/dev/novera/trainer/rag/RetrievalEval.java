@@ -6,6 +6,9 @@ import java.util.Set;
 /** Macro-averaged recall@k: mean over queries of |relevant ∩ topK| / |relevant|. */
 public final class RetrievalEval {
     public double recallAtK(List<GoldQuery> queries, Retrieval retrieval, int k) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         if (k <= 0) {
             throw new IllegalArgumentException("k");
         }

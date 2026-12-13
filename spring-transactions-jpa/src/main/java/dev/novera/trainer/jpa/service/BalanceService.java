@@ -12,6 +12,9 @@ public class BalanceService {
     }
 
     public void deposit(long id, long amount) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         ObjectOptimisticLockingFailureException last = null;
         for (int attempt = 0; attempt < 5; attempt++) {
             try {

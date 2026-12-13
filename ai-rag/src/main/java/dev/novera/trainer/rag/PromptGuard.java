@@ -17,6 +17,9 @@ public final class PromptGuard {
     private static final Pattern SYSTEM_LINE = Pattern.compile("(?im)^\\s*system\\s*:");
 
     public GuardDecision inspect(String untrusted) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         if (untrusted == null) {
             return GuardDecision.block("null");
         }

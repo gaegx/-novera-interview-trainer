@@ -3,6 +3,9 @@ package dev.novera.trainer.concurrency;
 /** Locks accounts in id order so opposite transfers cannot deadlock. */
 public final class TransferService {
     public void transfer(Account from, Account to, int amount) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         if (from.id() == to.id()) {
             throw new IllegalArgumentException("same account");
         }

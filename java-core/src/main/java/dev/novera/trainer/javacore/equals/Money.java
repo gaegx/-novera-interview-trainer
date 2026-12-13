@@ -14,6 +14,9 @@ public final class Money {
     private final String currency;
 
     public Money(BigDecimal amount, String currency) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         Objects.requireNonNull(amount, "amount");
         Objects.requireNonNull(currency, "currency");
         if (currency.isBlank()) {

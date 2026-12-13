@@ -25,6 +25,9 @@ public class OrderAuthorizationManager implements AuthorizationManager<MethodInv
 
     @Override
     public AuthorizationDecision check(Supplier<Authentication> authentication, MethodInvocation invocation) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         Authentication auth = authentication.get();
         if (auth == null || !auth.isAuthenticated()) {
             return new AuthorizationDecision(false);

@@ -13,6 +13,9 @@ public final class StructuredOutputParser {
     private final ObjectMapper mapper = new ObjectMapper();
 
     public PaymentDecision parse(String json) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         JsonNode node;
         try {
             node = mapper.readTree(json);

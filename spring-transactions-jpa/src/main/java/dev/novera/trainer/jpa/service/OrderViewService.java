@@ -18,6 +18,9 @@ public class OrderViewService {
 
     @Transactional(readOnly = true)
     public OrderView view(long id) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         CustomerOrder order = orders.findById(id).orElseThrow();
         List<String> names = order.getItems().stream().map(OrderItem::getName).toList();
         return new OrderView(order.getId(), names);

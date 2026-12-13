@@ -15,6 +15,9 @@ public class OrderPlacementService {
 
     @Transactional
     public void place(String sku, long amount) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         orders.save(new PlacedOrder(sku, amount));
         if (amount < 0) {
             throw new IllegalStateException("amount");

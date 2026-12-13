@@ -13,6 +13,9 @@ public final class TicketOffice {
     }
 
     public boolean book(int seatId, String userId) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         if (seatId <= 0 || seatId >= holders.length) {
             throw new IllegalArgumentException("seat");
         }

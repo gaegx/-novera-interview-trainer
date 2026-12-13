@@ -5,6 +5,9 @@ import java.util.List;
 
 public final class PaymentCalculator {
     public BigDecimal captured(List<PaymentResult> results) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         if (results == null) {
             throw new IllegalArgumentException("results");
         }
@@ -22,6 +25,9 @@ public final class PaymentCalculator {
     }
 
     public String label(PaymentResult result) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         return switch (result) {
             case Approved approved -> "approved:" + approved.id() + ":" + approved.amount().toPlainString();
             case Declined declined -> "declined:" + declined.reason();

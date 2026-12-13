@@ -20,6 +20,9 @@ public final class TokenBucket {
     }
 
     public synchronized boolean tryAcquire(long requested, Instant now) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         if (requested <= 0 || requested > capacity) {
             throw new IllegalArgumentException("requested");
         }

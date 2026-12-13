@@ -6,6 +6,9 @@ import java.util.List;
 /** Orchestrated saga: the coordinator runs steps and compensates in reverse on failure. */
 public final class SagaOrchestrator {
     public SagaResult run(List<SagaStep> steps, SagaContext context) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         List<SagaStep> done = new ArrayList<>();
         try {
             for (SagaStep step : steps) {

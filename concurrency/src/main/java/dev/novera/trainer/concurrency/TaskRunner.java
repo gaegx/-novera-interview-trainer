@@ -8,6 +8,9 @@ import java.util.concurrent.Future;
 
 public final class TaskRunner {
     public List<Boolean> run(int tasks) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
             List<Future<Boolean>> futures = new ArrayList<>();
             for (int i = 0; i < tasks; i++) {

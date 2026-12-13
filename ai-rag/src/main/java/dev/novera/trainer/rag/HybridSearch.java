@@ -8,6 +8,9 @@ import java.util.Map;
 /** Reciprocal rank fusion. Rank is 1-based. score(doc) = sum 1 / (k + rank). */
 public final class HybridSearch {
     public List<String> fuse(List<String> lexical, List<String> vector, int limit, int rrfK) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         if (rrfK <= 0 || limit <= 0) {
             throw new IllegalArgumentException("k");
         }

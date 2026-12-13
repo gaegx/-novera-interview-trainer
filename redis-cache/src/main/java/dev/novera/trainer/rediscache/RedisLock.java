@@ -16,6 +16,9 @@ public class RedisLock {
     }
 
     public Optional<Handle> tryLock(String name, Duration ttl) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         String token = UUID.randomUUID().toString();
         String script = """
                 if redis.call('set', KEYS[1], ARGV[1], 'NX', 'PX', ARGV[2]) then

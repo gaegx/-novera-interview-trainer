@@ -22,6 +22,9 @@ public final class SemanticMemory {
     }
 
     public Fact remember(String userId, String key, String value, Instant now) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         float[] embedding = embedder.embed(value);
         Optional<Fact> sameKey = facts.stream()
                 .filter(fact -> fact.userId.equals(userId) && fact.key.equals(key) && !fact.forgotten)

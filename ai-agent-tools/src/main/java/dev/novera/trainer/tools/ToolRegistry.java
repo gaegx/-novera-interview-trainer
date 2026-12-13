@@ -27,6 +27,9 @@ public final class ToolRegistry {
     }
 
     public Object call(String name, Map<String, Object> args) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         Registered registered = tools.get(name);
         if (registered == null) {
             throw new UnknownToolException(name);

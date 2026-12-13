@@ -27,6 +27,9 @@ public class WebhookVerifier {
     }
 
     public void verify(String timestamp, String payload, String signatureHex) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         long ts = Long.parseLong(timestamp);
         long now = clock.instant().getEpochSecond();
         if (Math.abs(now - ts) > tolerance.getSeconds()) {

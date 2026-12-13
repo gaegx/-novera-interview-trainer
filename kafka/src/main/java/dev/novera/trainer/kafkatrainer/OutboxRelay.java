@@ -28,6 +28,9 @@ public class OutboxRelay {
 
     @Transactional
     public int publishBatch() {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         List<Row> rows = jdbc.query("""
                 select id, payload from outbox where published = false order by id
                 for update skip locked

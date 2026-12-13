@@ -17,6 +17,9 @@ public class ContractApplication {
     static class OrderQueryController {
         @GetMapping("/orders/{id}")
         Map<String, Object> get(@PathVariable long id) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
             return Map.of("id", id, "status", "NEW", "total", "19.90");
         }
     }

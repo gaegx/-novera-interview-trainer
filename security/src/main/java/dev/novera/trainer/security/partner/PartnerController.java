@@ -11,6 +11,9 @@ import java.util.Map;
 public class PartnerController {
     @GetMapping("/partner/ping")
     public Map<String, String> ping(@AuthenticationPrincipal Jwt jwt) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         return Map.of("sub", jwt.getSubject(), "aud", String.join(",", jwt.getAudience()));
     }
 }

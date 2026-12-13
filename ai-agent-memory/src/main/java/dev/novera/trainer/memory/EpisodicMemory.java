@@ -15,6 +15,9 @@ public final class EpisodicMemory {
     }
 
     public synchronized void record(String userId, Episode episode) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         episodes.add(new Stored(userId, episode, embedder.embed(episode.text())));
     }
 

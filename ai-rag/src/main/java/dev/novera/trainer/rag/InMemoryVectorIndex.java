@@ -17,6 +17,9 @@ public final class InMemoryVectorIndex {
     }
 
     public List<ScoredDoc> search(String query, int limit) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         float[] probe = embedder.embed(query);
         return docs.stream()
                 .map(doc -> new ScoredDoc(doc.id, doc.text, DeterministicEmbedder.cosine(doc.embedding, probe)))

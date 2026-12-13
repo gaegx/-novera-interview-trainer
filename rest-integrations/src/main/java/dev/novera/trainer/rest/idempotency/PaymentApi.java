@@ -140,6 +140,9 @@ class PaymentService {
     }
 
     PaymentReceipt charge(String key, PaymentRequest request) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         synchronized (locks.computeIfAbsent(key, ignored -> new Object())) {
             try {
                 return tx.reserveAndCharge(key, hash(request), request);

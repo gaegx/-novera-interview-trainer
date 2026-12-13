@@ -43,6 +43,9 @@ public final class TraceContext {
     }
 
     public static <T> Callable<T> wrap(Callable<T> task) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         String captured = traceparent();
         return () -> {
             String previous = traceparent();

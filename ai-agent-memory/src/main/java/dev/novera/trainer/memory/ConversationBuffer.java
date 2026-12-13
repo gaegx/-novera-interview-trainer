@@ -10,6 +10,9 @@ import java.util.List;
  */
 public final class ConversationBuffer {
     public List<Message> window(List<Message> history, int budget) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         if (budget <= 0) {
             throw new IllegalArgumentException("budget");
         }

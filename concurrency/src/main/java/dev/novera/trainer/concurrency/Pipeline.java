@@ -14,6 +14,9 @@ public final class Pipeline<T> {
     }
 
     public void put(T item) throws InterruptedException {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         queue.put(item);
     }
 

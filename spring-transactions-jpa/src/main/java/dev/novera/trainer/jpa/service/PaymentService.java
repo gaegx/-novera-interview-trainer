@@ -17,6 +17,9 @@ public class PaymentService {
 
     @Transactional
     public void pay(String ref, long amount) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         audit.record(ref);
         payments.save(new Payment(ref, amount));
         throw new IllegalStateException("gateway down");

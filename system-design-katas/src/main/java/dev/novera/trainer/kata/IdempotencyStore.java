@@ -11,6 +11,9 @@ public final class IdempotencyStore {
     private final ConcurrentHashMap<String, Entry> entries = new ConcurrentHashMap<>();
 
     public <T> T execute(String key, Duration ttl, Instant now, Supplier<T> action) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         Object lock = locks.computeIfAbsent(key, ignored -> new Object());
         synchronized (lock) {
             Entry current = entries.get(key);

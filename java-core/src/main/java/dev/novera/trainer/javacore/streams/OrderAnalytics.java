@@ -10,6 +10,9 @@ import java.util.stream.Collectors;
 
 public final class OrderAnalytics {
     public Map<String, BigDecimal> revenueByCategory(List<OrderLine> lines) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         return lines.stream().collect(Collectors.toMap(
                 OrderAnalytics::categoryOf,
                 OrderLine::amount,
@@ -31,12 +34,18 @@ public final class OrderAnalytics {
     }
 
     public Map<Boolean, List<String>> namesByStock(List<OrderLine> lines) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         return lines.stream().collect(Collectors.partitioningBy(
                 OrderLine::inStock,
                 Collectors.mapping(OrderAnalytics::categoryOf, Collectors.toList())));
     }
 
     public Summary stats(List<OrderLine> lines) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         return lines.stream().collect(summaryCollector());
     }
 

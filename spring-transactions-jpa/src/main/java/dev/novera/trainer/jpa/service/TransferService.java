@@ -15,6 +15,9 @@ public class TransferService {
 
     @Transactional(rollbackFor = Exception.class)
     public void withdraw(long accountId, long amount) throws InsufficientFundsException {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         LedgerAccount account = accounts.findById(accountId).orElseThrow();
         account.setBalance(account.getBalance() - amount);
         if (account.getBalance() < 0) {

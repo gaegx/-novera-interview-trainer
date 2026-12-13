@@ -44,6 +44,9 @@ public final class PgVectorStore {
     }
 
     public List<String> searchVector(String query, int limit) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         float[] embedding = embedder.embed(query);
         return query(
                 "select id from rag_doc order by embedding <=> ? limit ?",

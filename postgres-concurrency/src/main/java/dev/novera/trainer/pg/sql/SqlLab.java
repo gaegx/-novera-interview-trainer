@@ -25,6 +25,9 @@ public class SqlLab {
     }
 
     public List<SalaryRank> rankByDepartment() {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         return jdbc.query("""
                 select id, dept, salary,
                        rank() over (partition by dept order by salary desc) as rnk,
@@ -35,6 +38,9 @@ public class SqlLab {
     }
 
     public List<CategoryPath> categoryTree() {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         return jdbc.query("""
                 with recursive tree as (
                     select id, parent_id, name, name::text as path, 0 as depth
@@ -48,6 +54,9 @@ public class SqlLab {
     }
 
     public void ensureIndexes() {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         jdbc.execute("create index if not exists idx_event_user_created on app_event (user_id, created_at desc)");
     }
 

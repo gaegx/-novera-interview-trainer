@@ -12,6 +12,9 @@ public class OptimisticSeatBooking {
     }
 
     public boolean book(long seatId, String userId) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         for (int attempt = 0; attempt < 5; attempt++) {
             try {
                 return tx.tryBook(seatId, userId);

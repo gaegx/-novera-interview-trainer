@@ -13,6 +13,9 @@ public final class VisitAggregator {
     private final AtomicInteger count = new AtomicInteger();
 
     public void record(String user) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         Interleave.pass();
         visits.add(user);
         count.incrementAndGet();

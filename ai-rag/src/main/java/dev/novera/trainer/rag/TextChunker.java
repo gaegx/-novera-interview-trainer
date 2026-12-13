@@ -9,6 +9,9 @@ import java.util.List;
  */
 public final class TextChunker {
     public List<String> chunk(String text, int maxChars, int overlap) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         if (maxChars <= 0 || overlap < 0 || overlap >= maxChars) {
             throw new IllegalArgumentException("window");
         }

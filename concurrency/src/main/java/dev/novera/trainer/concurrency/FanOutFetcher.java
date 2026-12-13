@@ -16,6 +16,9 @@ public final class FanOutFetcher {
     }
 
     public List<FetchOutcome> fetchAll(List<String> ids, Duration perItemTimeout) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         List<CompletableFuture<FetchOutcome>> futures = ids.stream()
                 .map(id -> CompletableFuture.supplyAsync(() -> client.fetch(id), executor)
                         .orTimeout(perItemTimeout.toMillis(), TimeUnit.MILLISECONDS)

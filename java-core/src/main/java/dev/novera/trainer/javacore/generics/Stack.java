@@ -19,6 +19,9 @@ public final class Stack<E> {
     }
 
     public void pushAll(Collection<? extends E> src) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         for (E value : src) {
             push(value);
         }

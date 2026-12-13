@@ -16,6 +16,9 @@ import java.util.Map;
 public class ApiErrors {
     @ExceptionHandler(PaymentNotFoundException.class)
     ProblemDetail notFound(PaymentNotFoundException ex) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
         detail.setType(URI.create("https://novera.local/errors/not-found"));
         detail.setTitle("Payment not found");

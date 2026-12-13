@@ -17,6 +17,9 @@ public final class ToolLoop {
     }
 
     public String run(Llm llm, String user, int maxSteps) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         if (maxSteps < 1) {
             throw new IllegalArgumentException("maxSteps");
         }

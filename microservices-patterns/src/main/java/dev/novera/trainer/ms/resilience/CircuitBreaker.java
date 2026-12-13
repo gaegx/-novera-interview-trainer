@@ -23,6 +23,9 @@ public final class CircuitBreaker {
     }
 
     public synchronized <T> T call(Supplier<T> action) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         Instant now = clock.instant();
         if (state == State.OPEN) {
             if (now.isBefore(openedAt.plus(openFor))) {

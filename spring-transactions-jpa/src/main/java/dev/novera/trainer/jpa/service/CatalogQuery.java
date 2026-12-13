@@ -20,6 +20,9 @@ public class CatalogQuery {
 
     @Transactional(readOnly = true)
     public Map<Long, List<String>> itemNamesByOrder() {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         Map<Long, List<String>> names = new LinkedHashMap<>();
         for (CustomerOrder order : orders.findAllWithItems()) {
             names.put(order.getId(), order.getItems().stream().map(OrderItem::getName).distinct().toList());

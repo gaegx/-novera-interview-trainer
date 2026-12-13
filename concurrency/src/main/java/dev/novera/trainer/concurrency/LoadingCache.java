@@ -9,6 +9,9 @@ public final class LoadingCache<K, V> {
     private final ConcurrentHashMap<K, V> values = new ConcurrentHashMap<>();
 
     public V get(K key, Function<K, V> loader) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         Interleave.pass();
         return values.computeIfAbsent(key, loader);
     }

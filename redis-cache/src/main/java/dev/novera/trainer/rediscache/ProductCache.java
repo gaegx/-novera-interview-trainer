@@ -17,6 +17,9 @@ public class ProductCache {
     }
 
     public Product get(long id) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         String cached = redis.opsForValue().get(key(id));
         if (cached != null) {
             return Product.parse(cached);

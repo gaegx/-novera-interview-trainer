@@ -45,6 +45,9 @@ public final class ChoreographedBooking {
     }
 
     public void place(String orderId, long amount, String sku) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         bus.publish(new OrderPlaced(orderId, amount, sku, TraceContext.traceparent()));
     }
 

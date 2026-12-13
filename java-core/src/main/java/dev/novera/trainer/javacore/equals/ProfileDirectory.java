@@ -12,6 +12,9 @@ public final class ProfileDirectory {
     private final Map<String, String> namesByEmail = new HashMap<>();
 
     public void put(Profile profile, String displayName) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         namesByEmail.put(profile.getEmail(), displayName);
     }
 

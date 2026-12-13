@@ -21,6 +21,9 @@ public class PaymentApplier {
 
     @Transactional
     public void apply(String eventId, long delta) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         int inserted = jdbc.update("insert into inbox(event_id) values (?) on conflict do nothing", eventId);
         if (inserted == 0) {
             return;

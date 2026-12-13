@@ -10,6 +10,9 @@ public final class Order {
     private final Date createdAt;
 
     public Order(String id, List<String> items, Date createdAt) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         this.id = Objects.requireNonNull(id, "id");
         this.items = List.copyOf(Objects.requireNonNull(items, "items"));
         this.createdAt = new Date(Objects.requireNonNull(createdAt, "createdAt").getTime());

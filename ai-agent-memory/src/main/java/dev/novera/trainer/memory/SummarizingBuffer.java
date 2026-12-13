@@ -16,6 +16,9 @@ public final class SummarizingBuffer {
     }
 
     public List<Message> compress(List<Message> history, int budget) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         if (budget <= 0) {
             throw new IllegalArgumentException("budget");
         }

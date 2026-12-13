@@ -17,6 +17,9 @@ public class PessimisticSeatBooking {
 
     @Transactional
     public boolean book(long seatId, String userId) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         Seat seat = seats.lockById(seatId);
         entityManager.flush();
         Gate.pass();

@@ -11,6 +11,9 @@ public final class PiiRedactor {
     private static final Pattern PHONE = Pattern.compile("(?:\\+\\d{1,3}[\\s-]?)?(?:\\(\\d{3}\\)|\\d{3})[\\s-]?\\d{3}[\\s-]?\\d{2}[\\s-]?\\d{2}");
 
     public String redact(String text) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         if (text == null || text.isBlank()) {
             return text;
         }

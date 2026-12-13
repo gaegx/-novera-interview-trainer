@@ -41,6 +41,9 @@ public class CatalogClient {
     }
 
     public String getProduct(String sku) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         try {
             return circuitBreaker.executeCallable(() -> timeLimiter.executeFutureSupplier(() ->
                     CompletableFuture.supplyAsync(() -> retry.executeSupplier(() -> call(sku)), executor)));

@@ -39,6 +39,9 @@ public class BlobStore {
     }
 
     public String uploadMultipart(String bucket, String key, byte[] data, int partSize) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         String uploadId = s3.createMultipartUpload(CreateMultipartUploadRequest.builder()
                 .bucket(bucket).key(key).metadata(java.util.Map.of("parts", Integer.toString(parts(data.length, partSize))))
                 .build()).uploadId();
@@ -62,6 +65,9 @@ public class BlobStore {
     }
 
     public URL presignPut(String bucket, String key, Duration ttl) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         return presigner.presignPutObject(PutObjectPresignRequest.builder()
                 .signatureDuration(ttl)
                 .putObjectRequest(builder -> builder.bucket(bucket).key(key))
@@ -76,6 +82,9 @@ public class BlobStore {
     }
 
     public String uploadByHash(String bucket, byte[] data) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         String hash = sha256(data);
         Integer existing = jdbc.queryForObject("select count(*) from blob where hash = ?", Integer.class, hash);
         if (existing != null && existing > 0) {
@@ -87,6 +96,9 @@ public class BlobStore {
     }
 
     public void cleanup(String bucket) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         List<String> keys = s3.listObjectsV2(ListObjectsV2Request.builder().bucket(bucket).build()).contents().stream()
                 .map(object -> object.key()).toList();
         for (String key : keys) {

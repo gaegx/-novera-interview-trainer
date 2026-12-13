@@ -16,6 +16,9 @@ public class SlidingWindowLimiter {
     }
 
     public boolean tryAcquire(String key, int limit, Duration window, Instant now) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         String script = """
                 local now = tonumber(ARGV[1])
                 local window = tonumber(ARGV[2])

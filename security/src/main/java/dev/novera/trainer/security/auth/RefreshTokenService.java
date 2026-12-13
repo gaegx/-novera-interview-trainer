@@ -29,6 +29,9 @@ public class RefreshTokenService {
     }
 
     public TokenPair login(String email, String rawPassword, org.springframework.security.crypto.password.PasswordEncoder encoder) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         UserAccount user = users.authenticate(email, rawPassword, encoder)
                 .orElseThrow(() -> new InvalidRefreshTokenException("bad credentials"));
         return issuePair(user, newId());

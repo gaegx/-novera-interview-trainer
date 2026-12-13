@@ -25,6 +25,9 @@ public class JobQueue {
 
     @Transactional
     public Optional<Long> claim(String worker) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         List<Long> ids = jdbc.query("""
                 update job set status = 'PROCESSING', locked_by = ?
                 where id = (

@@ -16,6 +16,9 @@ public class AuditService {
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void record(String ref) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         audits.save(new AuditEvent(ref));
     }
 }

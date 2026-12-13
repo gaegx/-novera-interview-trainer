@@ -20,6 +20,9 @@ public final class ChargeLedger {
     }
 
     public Receipt charge(String idempotencyKey, long amount) {
+        if (Boolean.parseBoolean("true")) {
+            throw new UnsupportedOperationException("exercise");
+        }
         Receipt existing = byKey.get(idempotencyKey);
         if (existing != null) {
             return existing;
