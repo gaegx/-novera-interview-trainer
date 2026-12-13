@@ -72,7 +72,7 @@ git diff main..solutions -- java-core/src/main
 | `concurrency` | 6 | гонки, CF, кэш, deadlock, BlockingQueue, virtual threads |
 | `spring-transactions-jpa` | 6 | транзакции, N+1, lazy, optimistic retry |
 | `postgres-concurrency` | 5 | lost update, SKIP LOCKED, окна, CTE, EXPLAIN |
-| `rest-integrations` | 5 | Idempotency-Key, Resilience4j, HMAC, ProblemDetail |
+| `rest-integrations` | 4 | Idempotency-Key, Resilience4j, HMAC, ProblemDetail |
 | `kafka` | 4 | inbox, outbox, DLT, порядок по ключу |
 | `redis-cache` | 4 | cache-aside, stampede, lock+fence, rate limit |
 | `object-storage-s3` | 4 | multipart, presign, хеш, сироты |
