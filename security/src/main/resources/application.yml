@@ -1,0 +1,24 @@
+server:
+  port: 0
+
+spring:
+  main:
+    banner-mode: off
+
+trainer:
+  jwt:
+    secret: "0123456789abcdef0123456789abcdef"
+    issuer: "https://auth.novera.test"
+    audience: "novera-api"
+    access-ttl: 15m
+    refresh-ttl: 14d
+  partner:
+    jwks-uri: "http://127.0.0.1:9/jwks"
+    issuer: "https://partner.novera.test"
+    audience: "partner-api"
+  downstream:
+    token-url: "http://127.0.0.1:9/oauth/token"
+    api-base-url: "http://127.0.0.1:9"
+    client-id: trainer
+    client-secret: trainer-secret
+    scope: invoices.read

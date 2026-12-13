@@ -1,0 +1,10 @@
+spring:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate.session_factory.statement_inspector: dev.novera.trainer.pg.support.SqlCapture
+  datasource:
+    hikari:
+      maximum-pool-size: 8

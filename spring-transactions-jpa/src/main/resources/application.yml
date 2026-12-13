@@ -1,0 +1,10 @@
+spring:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate.generate_statistics: true
+  datasource:
+    hikari:
+      maximum-pool-size: 10

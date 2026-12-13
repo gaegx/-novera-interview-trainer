@@ -1,0 +1,13 @@
+{
+  "provider": "order-service",
+  "interactions": [
+    {
+      "description": "get order by id",
+      "request": { "method": "GET", "path": "/orders/10" },
+      "response": {
+        "status": 200,
+        "body": { "id": 10, "status": "NEW", "total": "19.90" }
+      }
+    }
+  ]
+}
