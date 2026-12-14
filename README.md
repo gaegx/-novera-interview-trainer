@@ -87,7 +87,7 @@ git diff main..solutions -- java-core/src/main
 
 ## PDF-тетради
 
-Оглавление: [docs/pdf/00-index.pdf](docs/pdf/00-index.pdf). Исходники тех же тетрадей лежат в [docs/src](docs/src).
+Оглавление: [docs/pdf/00-index.pdf](docs/pdf/00-index.pdf). Исходники тех же тетрадей лежат в [docs/src](docs/src). Каждый блок начинается с раздела «Теория коротко», а разборы ответов идут по шагам.
 
 1. [Java Core и коллекции](docs/pdf/01-java-core.pdf)
 2. [Многопоточность](docs/pdf/02-concurrency.pdf)
