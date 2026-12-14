@@ -1,0 +1,25 @@
+package dev.novera.trainer.algorithms.twopointers;
+
+/**
+ * Сжатие отсортированного массива целых в строку диапазонов.
+ * <p>
+ * Соседние числа, которые идут подряд ({@code prev + 1}), схлопываются в {@code start-end}.
+ * Одиночное число остаётся без дефиса. Куски разделяются запятой без пробела.
+ * <p>
+ * Примеры:
+ * <ul>
+ *   <li>{@code [1,2,3,5,7,8,9]} → {@code "1-3,5,7-9"}</li>
+ *   <li>{@code [5]} → {@code "5"}</li>
+ *   <li>{@code []} → {@code ""}</li>
+ * </ul>
+ * Ограничения: массив строго возрастающий, длина до 10<sup>4</sup>, числа помещаются в {@code int}.
+ * <p>
+ * Цель: один проход, время O(n), дополнительная память O(1) помимо результата.
+ */
+public final class CompressToRanges {
+
+    public static String compress(int[] sorted) {
+        throw new UnsupportedOperationException("exercise");
+    }
+
+}
