@@ -3,6 +3,11 @@ package dev.novera.trainer.ms.trace;
 import java.util.concurrent.Callable;
 
 /**
+ * Упражнение 05 «traceparent между потоками».
+ * wrap переносит traceparent на поток executor.
+ * Реализуйте {@code wrap}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl microservices-patterns test -Dtest=MicroservicePatternTest}.
+ *
  * W3C traceparent on a thread-local. Propagation across threads and events is explicit:
  * {@link #wrap} captures the header at scheduling time. OpenTelemetry / Micrometer Tracing
  * do the same job with a real propagator.

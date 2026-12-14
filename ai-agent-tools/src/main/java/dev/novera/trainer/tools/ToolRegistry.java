@@ -11,6 +11,11 @@ import static dev.novera.trainer.tools.ToolExceptions.InvalidToolArgumentsExcept
 import static dev.novera.trainer.tools.ToolExceptions.UnknownToolException;
 
 /**
+ * Упражнение 04 «Реестр и JSON Schema».
+ * call проверяет аргументы по JSON Schema и только потом зовёт handler.
+ * Реализуйте {@code call}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-agent-tools test -Dtest=AgentToolsTest}.
+ *
  * Tiny MCP-style registry. Validates arguments against a JSON Schema subset
  * (object, required, primitive types, additionalProperties) before the handler runs.
  * Full MCP Java SDK / everit json-schema is the production equivalent.

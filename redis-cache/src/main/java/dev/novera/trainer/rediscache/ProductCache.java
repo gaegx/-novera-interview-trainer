@@ -6,6 +6,20 @@ import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.util.UUID;
 
+/**
+ * В этом классе несколько упражнений.
+ *
+ * Упражнение 01 «Инвалидация».
+ * Второй get не ходит в БД, update стирает ключ, и следующий get видит новую цену.
+ * Реализуйте {@code get}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Заглушки {@code UnsupportedOperationException("exercise")} нет: {@code update}.
+ *
+ * Упражнение 02 «Толпа на промах».
+ * Двенадцать потоков на холодный ключ вызывают loader один раз.
+ * Реализуйте {@code get}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ *
+ * Тест: {@code ./mvnw -pl redis-cache test -Dtest=RedisCacheTest}.
+ */
 @Service
 public class ProductCache {
     private final StringRedisTemplate redis;

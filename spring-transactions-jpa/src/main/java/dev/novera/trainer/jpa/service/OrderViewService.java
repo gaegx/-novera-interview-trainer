@@ -8,6 +8,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+/**
+ * Упражнение 05 «DTO внутри сессии».
+ * view собирает DTO, пока сессия ещё открыта.
+ * Реализуйте {@code view}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl spring-transactions-jpa test -Dtest=JpaBehaviorTest}.
+ */
 @Service
 public class OrderViewService {
     private final CustomerOrderRepository orders;

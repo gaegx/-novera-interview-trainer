@@ -2,7 +2,15 @@ package dev.novera.trainer.memory;
 
 import java.util.regex.Pattern;
 
-/** Redacts PII before it is written into memory. Apply this on the write path, not only at prompt time. */
+/**
+ * Упражнение 06 «PII до записи».
+ * redact вырезает PII до записи в память, а не только в ответе.
+ * Реализуйте {@code redact}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест зовёт RedactingSemanticMemory.remember, а тот вызывает redact.
+ * Тест: {@code ./mvnw -pl ai-agent-memory test -Dtest=AgentMemoryTest}.
+ *
+ * Redacts PII before it is written into memory. Apply this on the write path, not only at prompt time.
+ */
 public final class PiiRedactor {
     private static final Pattern EMAIL = Pattern.compile("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}");
     private static final Pattern BEARER = Pattern.compile("(?i)bearer\\s+[A-Za-z0-9._\\-]+");

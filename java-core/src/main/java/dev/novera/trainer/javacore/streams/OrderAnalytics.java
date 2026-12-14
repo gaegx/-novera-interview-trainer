@@ -8,6 +8,13 @@ import java.util.Map;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
+/**
+ * Упражнение 04 «Коллекторы, порядок, параллель».
+ * Посчитайте выручку по категориям, разбейте имена по наличию и соберите сводку, в том числе параллельно.
+ * Реализуйте {@code revenueByCategory}, {@code namesByStock}, {@code stats}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Заглушки {@code UnsupportedOperationException("exercise")} нет: {@code topCategories}.
+ * Тест: {@code ./mvnw -pl java-core test -Dtest=OrderAnalyticsTest}.
+ */
 public final class OrderAnalytics {
     public Map<String, BigDecimal> revenueByCategory(List<OrderLine> lines) {
         if (Boolean.parseBoolean("true")) {

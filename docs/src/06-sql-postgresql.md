@@ -247,6 +247,9 @@ ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name;
 ## Уровень 1 — база
 
 ### 1. [Код] LEFT JOIN и WHERE
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```sql
 -- (A)
 select u.name, o.id from users u
@@ -259,6 +262,9 @@ left join orders o on o.user_id = u.id and o.status = 'PAID';
 Сколько строк вернёт каждый запрос и почему они разные? Задача: «все пользователи и их оплаченные заказы, если есть» — какой запрос верный?
 
 ### 2. [Код] NULL-семантика
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```sql
 select count(*), count(discount), avg(discount), sum(discount) from ticket;  -- (1)
 select count(*) from ticket where discount <> 10;                             -- (2)
@@ -269,15 +275,27 @@ select count(*) from ticket t
 Что вернёт каждый запрос?
 
 ### 3. [Код] WHERE vs HAVING
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Напишите запрос: пользователи, у которых больше 1 заказа в статусе `NEW` или `PAID`, с суммой заказов. Объясните разницу между `WHERE` и `HAVING`. Можно ли в `WHERE` использовать алиас из `SELECT`?
 
 ### 4. [Открытый] Логический порядок выполнения SELECT
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 В каком логическом порядке выполняются `FROM/JOIN`, `WHERE`, `GROUP BY`, `HAVING`, оконные функции, `SELECT`, `DISTINCT`, `ORDER BY`, `LIMIT`? Почему оконную функцию нельзя использовать в `WHERE`?
 
 ### 5. [Код] Поиск дубликатов
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 В таблице `ticket_import(id, external_id, payload, created_at)` из-за бага появились дубли по `external_id`. Напишите (а) запрос, находящий дубли; (б) запрос, удаляющий все дубли, кроме самой ранней записи; (в) как не допустить этого впредь.
 
 ### 6. [Тест] Ключи и индексы в PostgreSQL
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Какие утверждения верны?
 - A) `PRIMARY KEY` автоматически создаёт уникальный B-tree индекс.
 - B) `FOREIGN KEY` автоматически создаёт индекс на ссылающемся столбце.
@@ -288,12 +306,21 @@ select count(*) from ticket t
 ## Уровень 2 — middle
 
 ### 7. [Код] Оконные функции: топ-N в группе
+
+**Где решать:** модуль `postgres-concurrency`, файл `postgres-concurrency/src/main/java/dev/novera/trainer/pg/sql/SqlLab.java`, метод `rankByDepartment()`, тест `./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest`
+
 Найдите 2 самых дорогих билета на каждом маршруте. Что вернут `row_number()`, `rank()`, `dense_rank()` для маршрута MSQ-MOW (цены 100, 100, 80)? Какую функцию выбрать, если «при равенстве цен показать все»?
 
 ### 8. [Код] Нарастающий итог и LAG
+
+**Где решать:** модуль `postgres-concurrency`, файл `postgres-concurrency/src/main/java/dev/novera/trainer/pg/sql/SqlLab.java`, метод `rankByDepartment()`, тест `./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest` (нарастающий итог)
+
 Выручка по дням, нарастающий итог и разница с предыдущим днём одним запросом.
 
 ### 9. [Код] Ловушка рамки окна
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```sql
 select id, price,
        last_value(price) over (order by price) as lv
@@ -302,9 +329,15 @@ from ticket order by price, id;
 Ожидали в `lv` максимальную цену (100) во всех строках. Что получится на самом деле и почему? Как исправить?
 
 ### 10. [Открытый] B-tree
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Как устроен B-tree индекс? Какие операции он поддерживает? Для составного индекса `(status, created_at)` — какие запросы его используют эффективно? Почему важен порядок колонок? Что изменилось в PostgreSQL 18?
 
 ### 11. [Тест] Будет ли использован индекс
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Есть индексы: `idx1 (status, created_at)`, `idx2 (email)`, PK `(id)`. Какие условия **могут** эффективно использовать индекс?
 - A) `where status = 'PENDING' and created_at > now() - interval '1 day'`
 - B) `where created_at > now() - interval '1 day'`
@@ -314,9 +347,15 @@ from ticket order by price, id;
 - F) `where email like 'ivan%'` (база с collation `en_US.UTF-8`)
 
 ### 12. [Открытый] Типы индексов
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Когда использовать Hash, GIN, GiST, BRIN? Какой индекс для: поиска по `jsonb` (`payload @> '{"type":"refund"}'`), полнотекстового поиска, `LIKE '%ivan%'`, таблицы логов на 2 млрд строк с фильтром по времени, векторного поиска (pgvector)?
 
 ### 13. [Код] Чтение EXPLAIN ANALYZE
+
+**Где решать:** модуль `postgres-concurrency`, файл `postgres-concurrency/src/main/java/dev/novera/trainer/pg/sql/SqlLab.java`, метод `ensureIndexes()`, тест `./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest` (индекс и план)
+
 ```
  Limit (actual rows=20 loops=1)
    ->  Gather Merge (actual rows=20 loops=1)
@@ -332,12 +371,21 @@ from ticket order by price, id;
 Запрос: `select * from booking where status='PENDING' and created_at > now() - interval '1 day' order by created_at limit 20;` (1 млн строк). Что происходит? Какой индекс создать и как изменится план? В чём разница между `EXPLAIN` и `EXPLAIN ANALYZE`, и почему `EXPLAIN ANALYZE` для `UPDATE` опасен?
 
 ### 14. [Открытый] Частичные, покрывающие и функциональные индексы
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Что такое partial index, covering index (`INCLUDE`), expression index? Что такое index-only scan и при чём тут visibility map и VACUUM?
 
 ### 15. [Открытый] MVCC в PostgreSQL
+
+**Где решать:** модуль `postgres-concurrency`, файл `postgres-concurrency/src/main/java/dev/novera/trainer/pg/booking/PessimisticSeatBooking.java`, `postgres-concurrency/src/main/java/dev/novera/trainer/pg/booking/OptimisticSeatBooking.java`, `postgres-concurrency/src/main/java/dev/novera/trainer/pg/booking/AtomicSeatBooking.java`, метод `book()`, тест `./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest`
+
 Как PostgreSQL хранит версии строк? Что такое `xmin`/`xmax`, снимок (snapshot)? Что физически происходит при UPDATE и DELETE? Зачем VACUUM, что такое bloat и HOT-update? Почему «читатели не блокируют писателей»?
 
 ### 16. [Тест] Изоляция в PostgreSQL (слабое место)
+
+**Где решать:** модуль `postgres-concurrency`, файл `postgres-concurrency/src/main/java/dev/novera/trainer/pg/booking/OptimisticSeatBooking.java`, метод `book()`, тест `./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest`
+
 Отметьте, какие аномалии **возможны** в PostgreSQL на каждом уровне:
 
 | Аномалия | READ COMMITTED | REPEATABLE READ | SERIALIZABLE |
@@ -351,6 +399,9 @@ from ticket order by price, id;
 Что будет при `SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED`?
 
 ### 17. [Код] Назовите аномалию (слабое место)
+
+**Где решать:** модуль `postgres-concurrency`, файл `postgres-concurrency/src/main/java/dev/novera/trainer/pg/booking/PessimisticSeatBooking.java`, метод `book()`, тест `./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest`
+
 Для каждого сценария назовите аномалию точно:
 1. T1 читает баланс = 100. T2 меняет на 50 и коммитит. T1 в той же транзакции снова читает — 50.
 2. T1 считает `count(*)` бронирований поезда = 10. T2 вставляет бронирование и коммитит. T1 повторяет `count(*)` — 11.
@@ -359,6 +410,9 @@ from ticket order by price, id;
 5. T1 читает строку, изменённую T2, которая потом откатилась.
 
 ### 18. [Код] Write skew на REPEATABLE READ и SERIALIZABLE
+
+**Где решать:** модуль `postgres-concurrency`, файл `postgres-concurrency/src/main/java/dev/novera/trainer/pg/booking/AtomicSeatBooking.java`, метод `book()`, тест `./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest`
+
 ```sql
 create table doctors(name text primary key, on_call bool);
 insert into doctors values ('alice', true), ('bob', true);
@@ -373,12 +427,21 @@ commit;                                        commit;
 Чем закончится на REPEATABLE READ? А на SERIALIZABLE? Как защититься без SERIALIZABLE?
 
 ### 19. [Открытый] Блокировки строк и таблиц
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Чем отличаются `FOR UPDATE`, `FOR NO KEY UPDATE`, `FOR SHARE`, `FOR KEY SHARE`? Какую блокировку берёт обычный `UPDATE`? Почему вставка в дочернюю таблицу с FK может ждать? Какие операции DDL опасны на живой таблице и как делать миграции без простоя?
 
 ### 20. [Код] Очередь задач на SKIP LOCKED
+
+**Где решать:** модуль `postgres-concurrency`, файл `postgres-concurrency/src/main/java/dev/novera/trainer/pg/jobs/JobQueue.java`, метод `claim()`, тест `./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest`
+
 Таблица `job(id, status, payload, attempts, locked_until)`. Несколько инстансов сервиса должны разбирать задачи без дублей и без ожидания друг друга. Напишите запрос захвата пачки. Почему простого `FOR UPDATE` недостаточно? Что будет, если воркер упал посередине?
 
 ### 21. [Код] Дедлок
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```sql
 -- T1                                   -- T2
 begin;                                  begin;
@@ -390,24 +453,45 @@ update acc set bal=bal+1 where id=2;    update acc set bal=bal+1 where id=1;
 ## Уровень 3 — глубина
 
 ### 22. [Код] Пагинация OFFSET vs keyset
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Почему `ORDER BY created_at LIMIT 20 OFFSET 100000` медленный? Напишите keyset-пагинацию (с учётом одинаковых `created_at`). Какие у неё ограничения?
 
 ### 23. [Код] UPSERT
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Напишите атомарный счётчик просмотров `page_views(page_id PK, views)` через `INSERT ... ON CONFLICT`. Чем отличается `DO NOTHING` от `DO UPDATE`? Что вернёт `RETURNING` при `DO NOTHING` в случае конфликта? Почему UPSERT безопаснее, чем «SELECT, потом INSERT или UPDATE»?
 
 ### 24. [Открытый] Advisory locks
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Что такое advisory locks? Чем `pg_advisory_lock` отличается от `pg_advisory_xact_lock`? Пример применения (например, «только один инстанс запускает ночную джобу»). Какие подводные камни с пулом соединений (PgBouncer в transaction mode)?
 
 ### 25. [Дизайн] Ограничения целостности для бронирований
+
+**Где решать:** устно или на бумаге, схема + компромиссы
+
 Спроектируйте таблицы для продажи мест в поезде так, чтобы **БД сама** не позволила продать одно место дважды на один рейс, при этом отменённые брони не мешали. А если место продаётся на участки маршрута (Минск→Орша и Орша→Москва — одно место)?
 
 ### 26. [Дожим] «Запрос тормозит в проде»
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 «Локально 5 мс, в проде 5 с» → «Что проверите первым?» → «План другой — почему?» → «Первые 5 вызовов быстрые, потом медленные — что это?» → «План нормальный, но всё равно медленно иногда?»
 
 ### 27. [Открытый] Долгие транзакции и VACUUM
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Почему транзакция, «висящая» в состоянии `idle in transaction` час, вредит всей базе, даже если ничего не блокирует? Как найти такие сессии и защититься? Что такое transaction ID wraparound?
 
 ### 28. [Дожим] MariaDB/MySQL vs PostgreSQL
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 У вас есть опыт с MariaDB. «Сценарий lost update с бронированием из блока 5 запустили на InnoDB с уровнем по умолчанию — что будет?» → «Чем REPEATABLE READ в InnoDB отличается от PostgreSQL?» → «Что такое gap locks и next-key locks?» → «Что поменялось в свежих версиях MariaDB?»
 
 ---

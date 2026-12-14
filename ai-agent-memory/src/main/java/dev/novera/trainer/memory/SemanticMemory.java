@@ -8,6 +8,12 @@ import java.util.Optional;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
+ * Упражнение 03 «Факты: ключ, дедуп, забывание».
+ * remember обновляет факт по ключу, схлопывает почти-дубли и умеет забывать ключ.
+ * Реализуйте {@code remember}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Заглушки {@code UnsupportedOperationException("exercise")} нет: {@code forget}.
+ * Тест: {@code ./mvnw -pl ai-agent-memory test -Dtest=AgentMemoryTest}.
+ *
  * Long-term facts per user. Same key updates the fact. Near-duplicate text (cosine {@code >= threshold})
  * collapses into the existing fact instead of inserting a second row. {@link #forget} drops a key.
  */

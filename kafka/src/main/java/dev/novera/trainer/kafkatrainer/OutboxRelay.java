@@ -10,6 +10,12 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
+/**
+ * Упражнение 02 «Крах между send и mark».
+ * publishBatch не теряет строку outbox, если процесс упал между send и mark.
+ * Реализуйте {@code publishBatch}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl kafka test -Dtest=KafkaTrainerTest}.
+ */
 @Service
 public class OutboxRelay {
     public static volatile boolean crashAfterSend;

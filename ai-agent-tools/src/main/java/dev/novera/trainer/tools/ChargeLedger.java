@@ -7,6 +7,11 @@ import java.util.concurrent.atomic.AtomicInteger;
 import static dev.novera.trainer.tools.ToolExceptions.ToolTransientException;
 
 /**
+ * Упражнение 03 «Повторный charge».
+ * charge с тем же ключом идемпотентности применяется один раз, даже если первый вызов оборвался.
+ * Реализуйте {@code charge}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-agent-tools test -Dtest=AgentToolsTest}.
+ *
  * Idempotent side effect. The first call records the receipt BEFORE signalling a timeout,
  * so a retry with the same idempotency key does not charge twice.
  */

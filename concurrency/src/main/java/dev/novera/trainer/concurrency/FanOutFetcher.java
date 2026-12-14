@@ -6,6 +6,12 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Упражнение 02 «Fan-out, ошибка на элемент, таймаут».
+ * fetchAll сохраняет успешные ответы, если один элемент упал, а другой не успел.
+ * Реализуйте {@code fetchAll}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl concurrency test -Dtest=ConcurrencyTest}.
+ */
 public final class FanOutFetcher {
     private final FetchClient client;
     private final Executor executor;

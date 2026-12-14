@@ -10,7 +10,14 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-/** pgvector cosine distance ({@code <=>}). The Python equivalent is a pgvector collection in LlamaIndex/LangChain. */
+/**
+ * Упражнение 03 «Поиск в Postgres».
+ * searchVector ищет ближайшие строки в Postgres через pgvector.
+ * Реализуйте {@code searchVector}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-rag test -Dtest=RagTest}.
+ *
+ * pgvector cosine distance ({@code <=>}). The Python equivalent is a pgvector collection in LlamaIndex/LangChain.
+ */
 public final class PgVectorStore {
     private final DataSource dataSource;
     private final DeterministicEmbedder embedder;

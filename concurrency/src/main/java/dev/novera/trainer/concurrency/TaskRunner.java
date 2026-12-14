@@ -6,6 +6,12 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
+/**
+ * Упражнение 06 «Виртуальные потоки».
+ * run выполняет задачи на виртуальных потоках.
+ * Реализуйте {@code run}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl concurrency test -Dtest=ConcurrencyTest}.
+ */
 public final class TaskRunner {
     public List<Boolean> run(int tasks) {
         if (Boolean.parseBoolean("true")) {

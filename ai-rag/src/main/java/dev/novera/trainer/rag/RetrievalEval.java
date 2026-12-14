@@ -3,7 +3,14 @@ package dev.novera.trainer.rag;
 import java.util.List;
 import java.util.Set;
 
-/** Macro-averaged recall@k: mean over queries of |relevant ∩ topK| / |relevant|. */
+/**
+ * Упражнение 06 «Инъекции и recall@k».
+ * recallAtK — макро-среднее доли найденных релевантных документов по запросам.
+ * Реализуйте {@code recallAtK}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-rag test -Dtest=RagTest}.
+ *
+ * Macro-averaged recall@k: mean over queries of |relevant ∩ topK| / |relevant|.
+ */
 public final class RetrievalEval {
     public double recallAtK(List<GoldQuery> queries, Retrieval retrieval, int k) {
         if (Boolean.parseBoolean("true")) {

@@ -3,7 +3,14 @@ package dev.novera.trainer.ms.saga;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Orchestrated saga: the coordinator runs steps and compensates in reverse on failure. */
+/**
+ * Упражнение 01 «Оркестратор и компенсации».
+ * run выполняет шаги саги и при сбое компенсирует их в обратном порядке.
+ * Реализуйте {@code run}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl microservices-patterns test -Dtest=MicroservicePatternTest}.
+ *
+ * Orchestrated saga: the coordinator runs steps and compensates in reverse on failure.
+ */
 public final class SagaOrchestrator {
     public SagaResult run(List<SagaStep> steps, SagaContext context) {
         if (Boolean.parseBoolean("true")) {

@@ -7,6 +7,12 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Упражнение 02 «Очередь задач».
+ * claim забирает каждую задачу один раз через SKIP LOCKED.
+ * Реализуйте {@code claim}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest}.
+ */
 @Service
 public class JobQueue {
     private final JdbcTemplate jdbc;

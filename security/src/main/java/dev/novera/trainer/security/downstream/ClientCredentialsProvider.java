@@ -7,6 +7,11 @@ import java.time.Instant;
 import java.util.Map;
 
 /**
+ * Упражнение 06 «Токен сервиса, не пользователя».
+ * bearer берёт токен client-credentials для вызова другого сервиса и не пробрасывает токен пользователя.
+ * Реализуйте {@code bearer}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl security test -Dtest=ClientCredentialsPropagationTest}.
+ *
  * OAuth2 client-credentials token for service-to-service calls.
  * The caller's user access token is never forwarded.
  */

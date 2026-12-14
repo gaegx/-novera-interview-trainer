@@ -173,9 +173,15 @@ record MailProps(String host, int port) {}
 ## Уровень 1 — база
 
 ### 1. [Открытый] DI и способы внедрения
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Что такое IoC и DI? Сравните внедрение через конструктор, сеттер и поле. Почему конструктор — рекомендуемый способ? Нужна ли аннотация `@Autowired` на единственном конструкторе?
 
 ### 2. [Тест] Скоупы бинов
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Какие утверждения верны?
 - A) Скоуп по умолчанию — singleton: один экземпляр на ApplicationContext.
 - B) Singleton-бин в Spring автоматически потокобезопасен.
@@ -184,6 +190,9 @@ record MailProps(String host, int port) {}
 - E) Singleton в Spring — это то же самое, что паттерн Singleton (один на JVM).
 
 ### 3. [Код] @Configuration vs @Component
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Configuration
 class AppConfig {
@@ -195,6 +204,9 @@ class AppConfig {
 Получат ли `ServiceA` и `ServiceB` один и тот же объект `Clock`? Что изменится, если заменить `@Configuration` на `@Component` или на `@Configuration(proxyBeanMethods = false)`? Почему Spring Boot в своих автоконфигурациях использует `proxyBeanMethods = false`?
 
 ### 4. [Код] Два бина одного типа
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 interface NotificationSender { void send(String to, String text); }
 @Component class EmailSender implements NotificationSender { ... }
@@ -208,6 +220,9 @@ class Notifier {
 Что будет при старте? Пять способов решить, и когда какой уместен.
 
 ### 5. [Код] Жизненный цикл бина
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Component
 class Lifecycle implements InitializingBean, DisposableBean, BeanNameAware {
@@ -223,14 +238,23 @@ class Lifecycle implements InitializingBean, DisposableBean, BeanNameAware {
 В каком порядке напечатаются строки при старте и остановке контекста? Где в этой цепочке работают `BeanPostProcessor` и где создаётся AOP-прокси?
 
 ### 6. [Открытый] @Value vs @ConfigurationProperties
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Сравните. Что такое relaxed binding? Как провалидировать конфигурацию при старте? Что лучше для группы настроек клиента внешнего API (url, timeout, retries)?
 
 ### 7. [Тест] Приоритет источников свойств
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Свойство `app.timeout` задано: в `application.yml` = 1s, в `application-prod.yml` = 2s, в переменной окружения `APP_TIMEOUT` = 3s, в аргументе командной строки `--app.timeout=4s`. Профиль `prod` активен. Какое значение получит приложение? А если убрать аргумент командной строки?
 
 ## Уровень 2 — middle
 
 ### 8. [Баг] Prototype внутри singleton
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Component @Scope("prototype")
 class ReportBuilder { private final List<String> lines = new ArrayList<>(); ... }
@@ -245,9 +269,15 @@ class ReportService {
 Что не так? Три способа исправить.
 
 ### 9. [Открытый] JDK-прокси vs CGLIB
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Чем отличаются? Какой использует Spring Boot по умолчанию? Что нельзя проксировать каждым способом? Что вернёт `bean.getClass()` для бина с `@Transactional`?
 
 ### 10. [Код] Self-invocation с @Cacheable
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Service
 class TariffService {
@@ -265,9 +295,15 @@ class TariffService {
 Сколько раз напечатается `DB lookup`? Почему? Четыре способа исправить и их минусы.
 
 ### 11. [Открытый] AOP
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Термины: aspect, advice, pointcut, join point, weaving. Напишите `@Around`-аспект, который логирует время выполнения методов с аннотацией `@Timed`. Как задаётся порядок аспектов и почему порядок `@Retryable` относительно `@Transactional` критичен?
 
 ### 12. [Код] Циклическая зависимость
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Service class OrderService { OrderService(PaymentService p) {} }
 @Service class PaymentService { PaymentService(OrderService o) {} }
@@ -275,15 +311,27 @@ class TariffService {
 Что будет при старте? А если внедрение через поля — в Spring Boot 2.5 и в 2.6+? Как правильно решать?
 
 ### 13. [Открытый] Автоконфигурация
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Что входит в `@SpringBootApplication`? Как Spring Boot находит автоконфигурации (Boot 2.7+/3.x)? Как работают `@ConditionalOnClass`, `@ConditionalOnMissingBean`, `@ConditionalOnProperty`? Как узнать, почему автоконфигурация применилась или нет?
 
 ### 14. [Дизайн] Свой starter
+
+**Где решать:** устно или на бумаге, схема + компромиссы
+
 В компании 10 сервисов, и каждый копирует одинаковую настройку: аудит-логирование запросов, общий `ObjectMapper`, клиент к внутреннему сервису авторизации. Спроектируйте `company-platform-starter`: структура модулей, классы, условия, как сервис может переопределить бин.
 
 ### 15. [Открытый] BeanPostProcessor vs BeanFactoryPostProcessor
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Чем отличаются и на каком этапе работают? Приведите примеры из самого Spring. Почему `@Bean`-метод, возвращающий `BeanFactoryPostProcessor`, рекомендуют делать `static`?
 
 ### 16. [Баг] @PostConstruct + @Transactional
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Service
 class CacheWarmer {
@@ -299,6 +347,9 @@ class CacheWarmer {
 При старте падает `LazyInitializationException`. Почему транзакции нет? Как правильно делать прогрев?
 
 ### 17. [Тест] События
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Какие утверждения верны?
 - A) `@EventListener` по умолчанию выполняется синхронно, в том же потоке и в той же транзакции, что и `publishEvent`.
 - B) Исключение в `@EventListener` не влияет на код, опубликовавший событие.
@@ -307,14 +358,23 @@ class CacheWarmer {
 - E) Отправка сообщения в Kafka из `@TransactionalEventListener(AFTER_COMMIT)` гарантирует, что сообщение не потеряется.
 
 ### 18. [Открытый] @Async
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Что нужно, чтобы `@Async` заработал? На каком executor он выполняется в Spring Boot? Что происходит с исключением в `@Async void`-методе и в методе, возвращающем `CompletableFuture`? Какие ловушки (self-invocation, транзакции, `ThreadLocal`/MDC/SecurityContext)?
 
 ## Уровень 3 — глубина
 
 ### 19. [Открытый] Что происходит в refresh()
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Опишите старт ApplicationContext по шагам: от чтения определений бинов до готовности приложения. Где выполняются `BeanFactoryPostProcessor`, создание singleton-бинов, `SmartLifecycle`, `ApplicationReadyEvent`?
 
 ### 20. [Баг] Состояние в singleton
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Service
 class TicketValidator {
@@ -330,18 +390,33 @@ class TicketValidator {
 Почему в проде пользователи иногда получают ошибки валидации чужих билетов или `ConcurrentModificationException`?
 
 ### 21. [Дожим] final-метод в CGLIB-прокси
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 «Как Spring проксирует класс без интерфейса?» → «Вызывается ли конструктор класса дважды?» → «Что будет, если `@Transactional`-метод объявлен `final`?» → «А если в этом final-методе используется внедрённое поле?»
 
 ### 22. [Дизайн] Стратегии по ключу
+
+**Где решать:** устно или на бумаге, схема + компромиссы
+
 Сервис оплаты поддерживает провайдеров `bepaid`, `webpay`, `stripe`, выбор — по полю заказа. Как реализовать выбор реализации без `if/switch` по строкам и чтобы новый провайдер добавлялся одним классом? Как проверить при старте, что все провайдеры из конфигурации существуют?
 
 ### 23. [Открытый] Lazy initialization
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Что даёт `spring.main.lazy-initialization=true`? Чем вы за это платите? Когда `@Lazy` на точке внедрения — хорошая идея?
 
 ### 24. [Открытый] Actuator и health
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Чем отличаются liveness и readiness probe? Что должно и не должно входить в readiness (например, БД, Kafka, внешний LLM API)? Как защитить actuator-эндпоинты?
 
 ### 25. [Дизайн] Graceful shutdown
+
+**Где решать:** устно или на бумаге, схема + компромиссы
+
 Под в Kubernetes получает SIGTERM. Что должно произойти, чтобы не потерять HTTP-запросы и сообщения Kafka в обработке? Какие настройки Spring Boot и Kubernetes за это отвечают?
 
 ---

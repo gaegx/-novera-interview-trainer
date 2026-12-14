@@ -206,9 +206,15 @@ INSERT INTO processed(signature) VALUES (?) ON CONFLICT DO NOTHING;
 ## Уровень 1 — база
 
 ### 1. [Открытый] Что делает @Transactional на самом деле
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Опишите путь вызова `orderService.place(...)` с `@Transactional` от контроллера до коммита: кто открывает транзакцию, где хранится соединение, как репозиторий «узнаёт», что он внутри транзакции, когда происходит commit/rollback.
 
 ### 2. [Код] Checked-исключение (слабое место)
+
+**Где решать:** модуль `spring-transactions-jpa`, файл `spring-transactions-jpa/src/main/java/dev/novera/trainer/jpa/service/TransferService.java`, метод `withdraw()`, тест `./mvnw -pl spring-transactions-jpa test -Dtest=JpaBehaviorTest` (откат при checked-исключении)
+
 ```java
 public class PaymentDeclinedException extends Exception {
     public PaymentDeclinedException(String m) { super(m); }
@@ -226,6 +232,9 @@ public void pay(Long orderId) throws PaymentDeclinedException {
 Платёж отклонён. Какой статус заказа будет в БД? Почему? Четыре способа исправить.
 
 ### 3. [Тест] Правила отката по умолчанию
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 При каких исключениях, вылетевших из `@Transactional`-метода (без `rollbackFor`), транзакция **откатится**?
 - A) `IllegalStateException`
 - B) `java.io.IOException`
@@ -235,6 +244,9 @@ public void pay(Long orderId) throws PaymentDeclinedException {
 - F) исключение, которое было поймано внутри метода и не проброшено
 
 ### 4. [Код] Self-invocation и REQUIRES_NEW (слабое место)
+
+**Где решать:** модуль `spring-transactions-jpa`, файл `spring-transactions-jpa/src/main/java/dev/novera/trainer/jpa/service/OrderPlacementService.java`, `spring-transactions-jpa/src/main/java/dev/novera/trainer/jpa/service/AuditService.java`, `spring-transactions-jpa/src/main/java/dev/novera/trainer/jpa/service/PaymentService.java`, метод `place()`, `record()`, `pay()`, тест `./mvnw -pl spring-transactions-jpa test -Dtest=JpaBehaviorTest` (self-invocation и REQUIRES_NEW)
+
 ```java
 @Service
 public class TicketProcessor {
@@ -257,9 +269,15 @@ public class TicketProcessor {
 `doProcess` бросил исключение. Будет ли запись в `processing_failure`? Объясните механизм и исправьте.
 
 ### 5. [Открытый] Propagation
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Опишите REQUIRED, REQUIRES_NEW, NESTED, SUPPORTS, NOT_SUPPORTED, MANDATORY, NEVER. Чем физически REQUIRES_NEW отличается от NESTED? Какой скрытый риск у REQUIRES_NEW при маленьком пуле соединений?
 
 ### 6. [Код] Dirty checking
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Transactional
 public void rename(Long id, String name) {
@@ -275,12 +293,18 @@ public void renameNoTx(Long id, String name) {
 Будет ли UPDATE в случаях (1) и (2)? Перечислите состояния сущности в JPA.
 
 ### 7. [Тест] FetchType по умолчанию
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Какие ассоциации по умолчанию EAGER в JPA?
 - A) `@ManyToOne` B) `@OneToMany` C) `@OneToOne` D) `@ManyToMany` E) `@ElementCollection`
 
 ## Уровень 2 — middle
 
 ### 8. [Код] UnexpectedRollbackException
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Service
 class OrderService {
@@ -306,6 +330,9 @@ class BonusService {
 Сохранится ли заказ? Что увидит вызывающий код? Почему `try/catch` «не помог»? Варианты исправления.
 
 ### 9. [Баг] Идемпотентный консьюмер (слабое место)
+
+**Где решать:** модуль `kafka`, файл `kafka/src/main/java/dev/novera/trainer/kafkatrainer/PaymentApplier.java`, метод `apply()`, тест `./mvnw -pl kafka test -Dtest=KafkaTrainerTest` (идемпотентный консьюмер через inbox)
+
 ```java
 @KafkaListener(topics = "payments")
 @Transactional
@@ -320,6 +347,9 @@ public void handle(PaymentEvent e) {
 Код ревьюер назвал «идемпотентным». Почему это не так? Опишите сценарий двойного зачисления. Как сделать правильно? Помогает ли то, что сообщения с одинаковым ключом попадают в одну партицию?
 
 ### 10. [Код] Persistence context
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Transactional
 public void demo() {
@@ -335,6 +365,9 @@ public void demo() {
 Сколько SELECT уйдёт в БД при двух `find`? Что выведется? Почему JPQL-запрос «увидел» несохранённое имя?
 
 ### 11. [Код] N+1
+
+**Где решать:** модуль `spring-transactions-jpa`, файл `spring-transactions-jpa/src/main/java/dev/novera/trainer/jpa/service/CatalogQuery.java`, метод `itemNamesByOrder()`, тест `./mvnw -pl spring-transactions-jpa test -Dtest=JpaBehaviorTest`
+
 ```java
 @Entity class Order {
     @Id Long id;
@@ -350,6 +383,9 @@ public List<OrderDto> list() {
 Сколько SQL-запросов для 100 заказов? Четыре способа исправить с компромиссами. Как обнаружить N+1 в тестах?
 
 ### 12. [Тест] JOIN FETCH и пагинация
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Query("select o from Order o join fetch o.items where o.status = :s")
 Page<Order> findWithItems(@Param("s") Status s, Pageable p);
@@ -363,9 +399,15 @@ Page<Order> findWithItems(@Param("s") Status s, Pageable p);
 Дожим: а если сделать `join fetch o.items join fetch o.payments` (оба `List`)?
 
 ### 13. [Открытый] LazyInitializationException и Open Session in View
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Когда возникает `LazyInitializationException`? Что делает `spring.jpa.open-in-view=true` (значение по умолчанию!) и почему его рекомендуют выключать?
 
 ### 14. [Код] save() с заданным id
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Entity class Ticket {
     @Id String id;            // присваиваем сами, @Version нет
@@ -381,6 +423,9 @@ public void create() {
 Какие SQL выполнятся? Какая цена окажется в БД? Почему? Как исправить?
 
 ### 15. [Дизайн] Бронирование места: назовите аномалию (слабое место)
+
+**Где решать:** модуль `postgres-concurrency`, файл `postgres-concurrency/src/main/java/dev/novera/trainer/pg/booking/PessimisticSeatBooking.java`, `postgres-concurrency/src/main/java/dev/novera/trainer/pg/booking/OptimisticSeatBooking.java`, `postgres-concurrency/src/main/java/dev/novera/trainer/pg/booking/AtomicSeatBooking.java`, метод `book()`, тест `./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest` (три фикса lost update)
+
 ```java
 @Transactional
 public void book(long seatId, long orderId) {
@@ -393,15 +438,27 @@ public void book(long seatId, long orderId) {
 Два запроса на одно место приходят одновременно. Что произойдёт в PostgreSQL на READ COMMITTED (по шагам, с SQL)? **Как называется аномалия** — dirty read, non-repeatable read, phantom, lost update или write skew? Перечислите 4 способа исправления.
 
 ### 16. [Код] Оптимистическая блокировка + retry
+
+**Где решать:** модуль `spring-transactions-jpa`, файл `spring-transactions-jpa/src/main/java/dev/novera/trainer/jpa/service/BalanceService.java`, `spring-transactions-jpa/src/main/java/dev/novera/trainer/jpa/service/BalanceTx.java`, метод `deposit()`, `apply()`, тест `./mvnw -pl spring-transactions-jpa test -Dtest=JpaBehaviorTest` (повтор вне транзакции)
+
 Добавьте в `Seat` оптимистическую блокировку. Какой SQL сгенерирует Hibernate при обновлении? Какое исключение получит проигравшая транзакция? Напишите retry так, чтобы он **работал** (где граница транзакции, где ретрай).
 
 ### 17. [Код] Пессимистическая блокировка
+
+**Где решать:** модуль `postgres-concurrency`, файл `postgres-concurrency/src/main/java/dev/novera/trainer/pg/booking/PessimisticSeatBooking.java`, метод `book()`, тест `./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest`
+
 Напишите метод репозитория с `@Lock(LockModeType.PESSIMISTIC_WRITE)`. Какой SQL уйдёт в PostgreSQL? Что делает вторая транзакция? Как не ждать бесконечно? Какие риски у этого подхода?
 
 ### 18. [Код] Атомарный условный UPDATE
+
+**Где решать:** модуль `postgres-concurrency`, файл `postgres-concurrency/src/main/java/dev/novera/trainer/pg/booking/AtomicSeatBooking.java`, метод `book()`, тест `./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest`
+
 Реализуйте бронирование одним SQL-запросом через Spring Data. Почему это решает гонку без явных блокировок? Что такое `clearAutomatically` и какая ловушка без него?
 
 ### 19. [Тест] readOnly = true
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Что делает `@Transactional(readOnly = true)` с Hibernate и PostgreSQL?
 - A) Hibernate не выполняет dirty checking и не делает flush изменений.
 - B) Гарантирует, что метод не сможет изменить данные ни при каких условиях.
@@ -410,11 +467,17 @@ public void book(long seatId, long orderId) {
 - E) Отключает кэш первого уровня.
 
 ### 20. [Открытый] Генерация id и batch insert
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 IDENTITY vs SEQUENCE в Hibernate. Почему с IDENTITY не работает JDBC-батчинг вставок? Что такое `allocationSize` и pooled-оптимизатор? Какие настройки нужны для батчинга?
 
 ## Уровень 3 — глубина
 
 ### 21. [Баг] Внешние вызовы внутри транзакции
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Transactional
 public void confirm(Long orderId) {
@@ -427,6 +490,9 @@ public void confirm(Long orderId) {
 Найдите минимум четыре проблемы и предложите архитектуру получше.
 
 ### 22. [Баг] «Вставить, если нет» через исключение
+
+**Где решать:** модуль `kafka`, файл `kafka/src/main/java/dev/novera/trainer/kafkatrainer/PaymentApplier.java`, метод `apply()`, тест `./mvnw -pl kafka test -Dtest=KafkaTrainerTest` (INSERT ... ON CONFLICT вместо ловли исключения)
+
 ```java
 @Transactional
 public void register(PaymentEvent e) {
@@ -442,12 +508,21 @@ public void register(PaymentEvent e) {
 Что произойдёт при дубликате в PostgreSQL? Что со стороны Spring? Как сделать правильно?
 
 ### 23. [Дожим] Оптимистическая или пессимистическая?
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 «Что выберете для бронирования мест?» → «А в момент старта продаж популярного поезда, когда на одно место 500 запросов?» → «А если нужно забронировать 4 места рядом одной операцией?» → «А SERIALIZABLE?» → «Какая ещё защита нужна, кроме кода?»
 
 ### 24. [Открытый] equals/hashCode у сущностей
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Почему `@Data` от Lombok на сущности опасен? Как правильно писать equals/hashCode для сущности с генерируемым id? Что сломается в `HashSet` в `@OneToMany`?
 
 ### 25. [Тест] Связи и каскады
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Какие утверждения верны?
 - A) В двунаправленной связи `@OneToMany(mappedBy = "order")` владелец связи — сторона `@ManyToOne`.
 - B) Если добавить `item` только в `order.getItems()`, не установив `item.setOrder(order)`, внешний ключ будет записан.
@@ -456,12 +531,21 @@ public void register(PaymentEvent e) {
 - E) `CascadeType.REMOVE` на `@ManyToOne` — хорошая практика.
 
 ### 26. [Дизайн] Границы транзакций в пайплайне обработки билетов
+
+**Где решать:** устно или на бумаге, схема + компромиссы
+
 Пайплайн (как в Firebird Tours): сообщение из Kafka → разбор → загрузка оригинала в S3 → вызов хранимой процедуры, которая создаёт билет и пишет событие в outbox → коммит офсета. Где границы транзакций? Что будет, если упасть между каждой парой шагов? Как избежать «осиротевших» объектов в S3 и двойных билетов?
 
 ### 27. [Дожим] Миллион строк в одной транзакции
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 «Нужно пересчитать цену у 1 000 000 билетов через JPA» → «Что будет с памятью?» → «А с блокировками и WAL?» → «Как сделать правильно?»
 
 ### 28. [Открытый] Уровень изоляции через @Transactional
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Как работает `@Transactional(isolation = Isolation.REPEATABLE_READ)` с JPA? Что случится, если внутренний метод с другим уровнем изоляции присоединяется к внешней транзакции? Что нужно сделать в коде при использовании REPEATABLE READ/SERIALIZABLE в PostgreSQL?
 
 ---

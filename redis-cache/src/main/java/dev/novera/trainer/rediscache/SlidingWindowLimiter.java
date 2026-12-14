@@ -8,6 +8,12 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
+/**
+ * Упражнение 04 «Скользящее окно».
+ * tryAcquire считает скользящее окно по переданным часам и делает это атомарно.
+ * Реализуйте {@code tryAcquire}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl redis-cache test -Dtest=RedisCacheTest}.
+ */
 public class SlidingWindowLimiter {
     private final StringRedisTemplate redis;
 

@@ -7,6 +7,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
+/**
+ * Упражнение 03 «Resource server и тестовый JWKS».
+ * ping принимает RS256 JWT, подписанный ключом из тестового JWKS, и отвергает чужой ключ, чужой aud и просрочку.
+ * Реализуйте {@code ping}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl security test -Dtest=PartnerJwksTest}.
+ */
 @RestController
 public class PartnerController {
     @GetMapping("/partner/ping")

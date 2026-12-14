@@ -5,6 +5,12 @@ import jakarta.persistence.EntityManager;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Упражнение 01 «Три фикса брони места».
+ * book держит пессимистический лок до конца транзакции, победитель один.
+ * Реализуйте {@code book}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest}.
+ */
 @Service
 public class PessimisticSeatBooking {
     private final SeatRepository seats;

@@ -5,6 +5,11 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
+ * Упражнение 01 «equals, hashCode и изменяемый ключ».
+ * Каталог запоминает email на момент put: следующий setEmail не теряет запись.
+ * Реализуйте {@code put}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl java-core test -Dtest=MoneyAndDirectoryTest}.
+ *
  * Stores a display name under the email captured at {@code put} time.
  * Later mutations of the {@link Profile} must not move or lose the entry.
  */

@@ -3,6 +3,12 @@ package dev.novera.trainer.javacore.patterns;
 import java.math.BigDecimal;
 import java.util.List;
 
+/**
+ * Упражнение 05 «sealed и pattern matching».
+ * Суммируйте только одобренные платежи и дайте каждому sealed-результату стабильную метку.
+ * Реализуйте {@code captured}, {@code label}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl java-core test -Dtest=PaymentCalculatorTest}.
+ */
 public final class PaymentCalculator {
     public BigDecimal captured(List<PaymentResult> results) {
         if (Boolean.parseBoolean("true")) {

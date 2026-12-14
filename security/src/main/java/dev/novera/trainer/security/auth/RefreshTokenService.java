@@ -10,6 +10,12 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
+ * Упражнение 02 «Ротация и отзыв семьи».
+ * login выдаёт пару токенов; повторное использование refresh отзывает всю семью.
+ * Реализуйте {@code login}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Заглушки {@code UnsupportedOperationException("exercise")} нет: {@code rotate}, {@code revoke}.
+ * Тест: {@code ./mvnw -pl security test -Dtest=SecurityApiTest}.
+ *
  * Opaque refresh tokens. Rotation links the old session to the new one.
  * Presenting an already-rotated token revokes the whole family (reuse detection).
  */
