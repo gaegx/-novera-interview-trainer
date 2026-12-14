@@ -20,6 +20,9 @@
 
     <modules>
         <module>java-core</module>
+        <module>algorithms</module>
+        <module>code-review</module>
+        <module>sql-practice</module>
         <module>concurrency</module>
         <module>spring-transactions-jpa</module>
         <module>postgres-concurrency</module>

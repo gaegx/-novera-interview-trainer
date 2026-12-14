@@ -2,6 +2,46 @@
 
 Отмечайте упражнение, когда тесты модуля по нему зелёные локально.
 
+## algorithms
+
+- [ ] `01-rle` — RLE
+- [ ] `02-compress-ranges` — Сжатие в диапазоны
+- [ ] `03-merge-intervals` — Слияние интервалов
+- [ ] `04-two-sum` — Two Sum
+- [ ] `05-valid-brackets` — Скобки
+- [ ] `06-anagram-groups` — Группы анаграмм
+- [ ] `07-reverse-list` — Разворот списка
+- [ ] `08-mirror-tree` — Зеркало дерева
+- [ ] `09-flood-fill` — Заливка
+- [ ] `10-knight` — Кратчайший путь коня
+- [ ] `11-backspace` — Строки с Backspace
+- [ ] `12-longest-substring` — Подстрока без повторов
+- [ ] `13-palindrome` — Палиндром
+- [ ] `14-sliding-average` — Скользящее среднее
+- [ ] `15-bot-detector` — Детектор ботов
+- [ ] `16-topo-sort` — Топологическая сортировка
+- [ ] `17-quickselect` — QuickSelect
+- [ ] `18-lower-bound` — Нижняя граница
+- [ ] `19-subarray-sum` — Подмассив с заданной суммой
+- [ ] `20-unique-duplicates` — Уникальные и дубликаты
+- [ ] `21-longest-ones` — Единицы и не больше k нулей
+- [ ] `22-lru` — Потокобезопасный LRU
+- [ ] `23-ring-buffer` — Кольцевой буфер
+- [ ] `24-bounded-queue` — Ограниченная блокирующая очередь
+## code-review
+
+- [ ] `01-transfer-review` — Ревью сервиса перевода
+- [ ] `02-daily-limit` — Суточный лимит
+## sql-practice
+
+- [ ] `01-clients-at-most-five` — Клиенты с не больше чем 5 счетами
+- [ ] `02-second-salary` — Вторая зарплата
+- [ ] `03-running-balance` — Нарастающий остаток
+- [ ] `04-top-n` — Топ-2 в отделе
+- [ ] `05-free-seats` — Сеансы со свободными местами
+- [ ] `06-duplicate-emails` — Дубликаты почты
+- [ ] `07-gaps-and-islands` — Острова дней
+- [ ] `08-anti-join` — Покупатели без заказов
 ## java-core
 
 - [ ] `01-equals-hashcode` — equals, hashCode и изменяемый ключ

@@ -1,0 +1,8 @@
+spring:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+  datasource:
+    hikari:
+      maximum-pool-size: 8
