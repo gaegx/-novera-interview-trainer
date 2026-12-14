@@ -48,21 +48,27 @@ git diff main..solutions -- java-core/src/main
 
 ## С чего начать
 
-Сначала закрыть дыры, которые уже всплывали на собеседованиях:
+Сначала форматы, которых на собеседовании Middle Java часто ждут отдельной секцией, а в тренажёре их не было:
 
-1. `postgres-concurrency` — lost update, как он называется и три фикса
-2. `spring-transactions-jpa` — self-invocation `@Transactional`, `rollbackFor`, `REQUIRES_NEW`
-3. `kafka` — идемпотентный потребитель и outbox
-4. `concurrency` — `ArrayList` и пул потоков, `CompletableFuture`, deadlock
+1. `algorithms` — live coding Easy/Medium: два указателя, окно, хеш, стек, интервалы, список, дерево и BFS, QuickSelect, LRU, кольцевой буфер, ограниченная очередь. Тетрадь: [docs/src/21-algorithms-livecoding.md](docs/src/21-algorithms-livecoding.md)
+2. `code-review` — найти и исправить проблемы в сервисе перевода (деньги, идемпотентность, транзакция, гонка), затем суточный лимит
+3. `sql-practice` — восемь запросов с нуля на PostgreSQL: пустые группы, вторая зарплата, окно, топ-N, острова, антисоединение
+
+Дальше дыры, которые уже всплывали на собеседованиях:
+
+4. `postgres-concurrency` — lost update, как он называется и три фикса
+5. `spring-transactions-jpa` — self-invocation `@Transactional`, `rollbackFor`, `REQUIRES_NEW`
+6. `kafka` — идемпотентный потребитель и outbox
+7. `concurrency` — `ArrayList` и пул потоков, `CompletableFuture`, deadlock
 
 Дальше приоритетный трек под вакансии с AI и дизайн систем:
 
-5. `security` — JWT, refresh rotation, JWKS, ABAC `AuthorizationManager`, CORS/CSRF, client-credentials
-6. `microservices-patterns` — оркестрация и хореография, inbox/outbox, контракт, трейс
-7. `ai-agent-memory` — бюджет токенов, сжатие, semantic/episodic memory, сборка контекста, PII
-8. `ai-agent-tools` — цикл инструментов, ретраи, идемпотентные side effect, реестр в духе MCP
-9. `ai-rag` — чанки, cosine, pgvector, RRF, JSON модели, prompt injection, recall@k
-10. `system-design-katas` — token bucket, билеты, идемпотентность и вопросы по дизайну AI-систем
+8. `security` — JWT, refresh rotation, JWKS, ABAC `AuthorizationManager`, CORS/CSRF, client-credentials
+9. `microservices-patterns` — оркестрация и хореография, inbox/outbox, контракт, трейс
+10. `ai-agent-memory` — бюджет токенов, сжатие, semantic/episodic memory, сборка контекста, PII
+11. `ai-agent-tools` — цикл инструментов, ретраи, идемпотентные side effect, реестр в духе MCP
+12. `ai-rag` — чанки, cosine, pgvector, RRF, JSON модели, prompt injection, recall@k
+13. `system-design-katas` — token bucket, билеты, идемпотентность и вопросы по дизайну AI-систем
 
 Потом `rest-integrations`, `redis-cache`, `object-storage-s3`, `java-core`.
 
@@ -70,6 +76,9 @@ git diff main..solutions -- java-core/src/main
 
 | Модуль | Упражнений | Куда на собеседовании |
 | --- | --- | --- |
+| `algorithms` | 24 | live coding: окно, хеш, стек, граф, LRU |
+| `code-review` | 2 | ревью сервиса перевода и доработка лимитом |
+| `sql-practice` | 8 | SQL с нуля: JOIN, окно, топ-N, острова |
 | `java-core` | 5 | equals/hashCode, PECS, иммутабельность, Stream, sealed |
 | `concurrency` | 6 | гонки, CF, кэш, deadlock, BlockingQueue, virtual threads |
 | `spring-transactions-jpa` | 6 | транзакции, N+1, lazy, optimistic retry |
@@ -89,7 +98,7 @@ git diff main..solutions -- java-core/src/main
 
 ## PDF-тетради
 
-Оглавление: [docs/pdf/00-index.pdf](docs/pdf/00-index.pdf). Исходники тех же тетрадей лежат в [docs/src](docs/src). Каждый блок с задачами начинается с раздела «Теория коротко», а разборы ответов идут по шагам. Блок 20 — теория по базам данных, без задач.
+Оглавление: [docs/pdf/00-index.pdf](docs/pdf/00-index.pdf). Исходники тех же тетрадей лежат в [docs/src](docs/src). Каждый блок с задачами начинается с раздела «Теория коротко», а разборы ответов идут по шагам. Блок 20 — теория по базам данных, без задач. Блок 21 — алгоритмы и live coding, пока только Markdown.
 
 1. [Java Core и коллекции](docs/pdf/01-java-core.pdf)
 2. [Многопоточность](docs/pdf/02-concurrency.pdf)
@@ -111,3 +120,4 @@ git diff main..solutions -- java-core/src/main
 18. [Память в AI-системах](docs/pdf/18-ai-memory.pdf)
 19. [Современные AI-инструменты вне Java](docs/pdf/19-ai-tools.pdf)
 20. [Теория по базам данных](docs/pdf/20-db-theory.pdf)
+21. [Алгоритмы и live coding](docs/src/21-algorithms-livecoding.md)
