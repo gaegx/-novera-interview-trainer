@@ -10,6 +10,23 @@ import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * В этом классе несколько упражнений.
+ *
+ * Упражнение 03 «RANK и нарастающая сумма».
+ * rankByDepartment считает RANK внутри отдела и нарастающую сумму.
+ * Реализуйте {@code rankByDepartment}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ *
+ * Упражнение 04 «Дерево категорий».
+ * categoryTree собирает путь категории рекурсивным CTE.
+ * Реализуйте {@code categoryTree}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ *
+ * Упражнение 05 «Индекс и план».
+ * ensureIndexes создаёт индекс, которым пользуется план запроса по пользователю.
+ * Реализуйте {@code ensureIndexes}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ *
+ * Тест: {@code ./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest}.
+ */
 @Service
 public class SqlLab {
     private final JdbcTemplate jdbc;

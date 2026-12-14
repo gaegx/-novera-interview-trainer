@@ -3,7 +3,14 @@ package dev.novera.trainer.kata;
 import java.time.Duration;
 import java.time.Instant;
 
-/** Token bucket with an explicit clock so tests do not sleep. */
+/**
+ * Упражнение 01 «Token bucket».
+ * tryAcquire пополняет бакет по часам и не выдаёт больше ёмкости.
+ * Реализуйте {@code tryAcquire}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl system-design-katas test -Dtest=KataTest}.
+ *
+ * Token bucket with an explicit clock so tests do not sleep.
+ */
 public final class TokenBucket {
     private final long capacity;
     private final double refillPerSecond;

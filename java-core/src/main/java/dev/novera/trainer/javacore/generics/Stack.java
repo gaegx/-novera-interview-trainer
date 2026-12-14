@@ -4,6 +4,13 @@ import java.util.ArrayDeque;
 import java.util.Collection;
 import java.util.Deque;
 
+/**
+ * Упражнение 02 «PECS: copy и Stack».
+ * pushAll принимает коллекцию extends E и кладёт элементы в стек.
+ * Реализуйте {@code pushAll}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Заглушки {@code UnsupportedOperationException("exercise")} нет: {@code popAll}.
+ * Тест: {@code ./mvnw -pl java-core test -Dtest=PecsTest}.
+ */
 public final class Stack<E> {
     private final Deque<E> data = new ArrayDeque<>();
 

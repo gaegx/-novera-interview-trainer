@@ -10,6 +10,11 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 
 /**
+ * Упражнение 02 «События вместо координатора».
+ * place проводит бронь событиями, без центрального координатора.
+ * Реализуйте {@code place}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl microservices-patterns test -Dtest=MicroservicePatternTest}.
+ *
  * Choreography: there is no coordinator calling compensate().
  * Each handler publishes the next event. Inventory rejection publishes a refund event.
  * Events carry the W3C traceparent so a handler on a fresh thread still sees the trace.

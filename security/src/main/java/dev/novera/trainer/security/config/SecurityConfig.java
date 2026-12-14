@@ -55,6 +55,20 @@ import java.time.Clock;
 import java.time.Duration;
 import java.util.List;
 
+/**
+ * В этом классе несколько упражнений.
+ *
+ * Упражнение 03 «Resource server и тестовый JWKS».
+ * partnerJwtDecoder собирает resource server на локальном JWKS.
+ * Заглушки {@code UnsupportedOperationException("exercise")} нет: {@code partnerJwtDecoder}.
+ *
+ * Упражнение 05 «CORS и CSRF».
+ * Свой origin https://app.novera.test получает Allow-Origin, чужой — отказ. POST /browser/profile требует CSRF, логин API — нет.
+ * Заглушки {@code UnsupportedOperationException("exercise")} нет: {@code corsConfigurationSource}, {@code browserChain}, {@code apiChain}.
+ *
+ * Тест: {@code ./mvnw -pl security test -Dtest=PartnerJwksTest}.
+ * Тест: {@code ./mvnw -pl security test -Dtest=SecurityApiTest}.
+ */
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {

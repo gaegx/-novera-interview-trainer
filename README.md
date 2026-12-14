@@ -32,6 +32,8 @@ Testcontainers поднят до 1.21.4: Docker Engine 29 требует API н�
 ./mvnw -pl java-core test -Dtest=MoneyAndDirectoryTest
 ```
 
+Какое упражнение в каком файле менять: [EXERCISES.md](EXERCISES.md). В README каждого модуля у упражнения есть блок «Где решать».
+
 Все модули (на ветке `solutions` это зелёный прогон, на `main` тесты должны падать):
 
 ```bash
@@ -87,7 +89,7 @@ git diff main..solutions -- java-core/src/main
 
 ## PDF-тетради
 
-Оглавление: [docs/pdf/00-index.pdf](docs/pdf/00-index.pdf). Исходники тех же тетрадей лежат в [docs/src](docs/src). Каждый блок начинается с раздела «Теория коротко», а разборы ответов идут по шагам.
+Оглавление: [docs/pdf/00-index.pdf](docs/pdf/00-index.pdf). Исходники тех же тетрадей лежат в [docs/src](docs/src). Каждый блок с задачами начинается с раздела «Теория коротко», а разборы ответов идут по шагам. Блок 20 — теория по базам данных, без задач.
 
 1. [Java Core и коллекции](docs/pdf/01-java-core.pdf)
 2. [Многопоточность](docs/pdf/02-concurrency.pdf)
@@ -108,3 +110,4 @@ git diff main..solutions -- java-core/src/main
 17. [WebFlux, gRPC, React + TS, Kotlin](docs/pdf/17-extras.pdf)
 18. [Память в AI-системах](docs/pdf/18-ai-memory.pdf)
 19. [Современные AI-инструменты вне Java](docs/pdf/19-ai-tools.pdf)
+20. [Теория по базам данных](docs/pdf/20-db-theory.pdf)

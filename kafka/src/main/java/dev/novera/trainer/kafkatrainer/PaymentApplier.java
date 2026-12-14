@@ -4,6 +4,12 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Упражнение 01 «Двойная доставка».
+ * apply проводит одно и то же событие Kafka один раз.
+ * Реализуйте {@code apply}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl kafka test -Dtest=KafkaTrainerTest}.
+ */
 @Service
 public class PaymentApplier {
     private final JdbcTemplate jdbc;

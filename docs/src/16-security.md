@@ -164,18 +164,33 @@ OWASP Top 10:2025 включает broken access control, security misconfigurat
 ## Уровень 1 — база
 
 ### 1. [Открытый] Аутентификация, авторизация, учёт
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Разведите понятия authentication, authorization, accounting/audit. Что из этого делает Spring Security, а что — ваш код? Почему 401 и 403 — разные ответы?
 
 ### 2. [Открытый] Как запрос попадает в Spring Security
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Объясните цепочку: servlet-контейнер → `DelegatingFilterProxy` → `FilterChainProxy` → `SecurityFilterChain`. Зачем нужен `DelegatingFilterProxy`? Что если в приложении два бина `SecurityFilterChain`?
 
 ### 3. [Тест] Порядок фильтров
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Расположите в порядке выполнения: `AuthorizationFilter`, `SecurityContextHolderFilter`, `BearerTokenAuthenticationFilter`, `ExceptionTranslationFilter`, `CsrfFilter`. Какой фильтр превращает `AccessDeniedException` в 403, а отсутствие аутентификации — в 401/редирект на логин?
 
 ### 4. [Открытый] Хранение паролей
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Почему нельзя SHA-256 с солью? Что делают bcrypt/scrypt/Argon2/PBKDF2? Что такое `DelegatingPasswordEncoder` и префикс `{bcrypt}`? Как мигрировать базу со старыми хэшами без сброса паролей?
 
 ### 5. [Тест] Сессия или токен
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Выберите верные утверждения:
 
 - A) Stateless JWT нельзя отозвать мгновенно без дополнительного механизма.
@@ -185,11 +200,17 @@ OWASP Top 10:2025 включает broken access control, security misconfigurat
 - E) Сессии плохо масштабируются, поэтому в микросервисах их не используют никогда.
 
 ### 6. [Открытый] CSRF и CORS
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Что такое CSRF и почему он возможен только при «автоматических» учётных данных (cookie, basic auth)? Как работает защита Spring (synchronizer token, `CookieCsrfTokenRepository`)? Что такое CORS, кого он защищает и почему CORS — **не** защита сервера?
 
 ## Уровень 2 — middle
 
 ### 7. [Баг] Конфигурация, которая пускает всех в админку
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Bean
 SecurityFilterChain api(HttpSecurity http) throws Exception {
@@ -207,6 +228,9 @@ SecurityFilterChain api(HttpSecurity http) throws Exception {
 Найдите три проблемы. Бонус: почему даже после исправления порядка `hasRole("ADMIN")` для токена Keycloak может всегда отвечать 403?
 
 ### 8. [Код] Где живёт SecurityContext
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @GetMapping("/report")
 CompletableFuture<String> report() {
@@ -219,6 +243,9 @@ CompletableFuture<String> report() {
 Что произойдёт и почему? Какие есть способы передать контекст (3+)? Почему `MODE_INHERITABLETHREADLOCAL` — плохая идея с пулами потоков?
 
 ### 9. [Тест] Аутентификация внутри Spring Security
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Что верно?
 
 - A) `AuthenticationManager` обычно реализован `ProviderManager`, который перебирает `AuthenticationProvider` и выбирает подходящие через `supports(...)`.
@@ -227,9 +254,15 @@ CompletableFuture<String> report() {
 - D) После успешной аутентификации `Authentication` кладётся в `SecurityContext`; в Spring Security 6+ для сохранения между запросами при ручной аутентификации нужно явно вызвать `SecurityContextRepository.saveContext(...)`.
 
 ### 10. [Открытый] JWT изнутри
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Из чего состоит JWS-токен? Что именно должен проверить resource server (минимум 6 пунктов)? Чем HS256 отличается от RS256/ES256 и почему для микросервисов обычно выбирают асимметричную подпись? Что такое JWKS и `kid`?
 
 ### 11. [Баг] Самописная проверка JWT
+
+**Где решать:** модуль `security`, файл `security/src/main/java/dev/novera/trainer/security/auth/TokenService.java`, метод `issue()`, тест `./mvnw -pl security test -Dtest=SecurityApiTest` (подпись, срок и аудитория JWT)
+
 ```java
 String token = header.substring(7);
 String[] parts = token.split("\\.");
@@ -242,16 +275,28 @@ if (((Number) claims.get("exp")).longValue() * 1000 > System.currentTimeMillis()
 Назовите все проблемы. Какие классические атаки на JWT-библиотеки вы знаете (`alg: none`, algorithm confusion)?
 
 ### 12. [Открытый] Отзыв и ротация
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Как «разлогинить» пользователя или заблокировать украденный токен в stateless-системе? Как ротировать ключи подписи без простоя? Как работает ротация refresh-токенов с обнаружением повторного использования?
 
 ### 13. [Открытый] OAuth 2.0 и OIDC
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Чем OAuth 2.0 (делегированная авторизация) отличается от OpenID Connect (аутентификация)? Чем ID token отличается от access token и почему ID token нельзя слать в API? Нарисуйте Authorization Code + PKCE по шагам: зачем `state`, `nonce`, `code_verifier`/`code_challenge`? Почему implicit flow и password grant больше не рекомендуются?
 
 ### 14. [Тест] Какой flow выбрать
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Сопоставьте сценарий и flow: (1) SPA на React + ваш бэкенд; (2) мобильное приложение; (3) ночной batch-сервис вызывает API другого сервиса; (4) смарт-ТВ без клавиатуры; (5) сервис A вызывает сервис B от имени пользователя с сужением прав.
 Варианты: client credentials; authorization code + PKCE; authorization code + PKCE через BFF; device authorization grant; token exchange (RFC 8693).
 
 ### 15. [Код] Resource server в Spring Boot
+
+**Где решать:** модуль `security`, файл `security/src/main/java/dev/novera/trainer/security/partner/PartnerController.java`, метод `ping()`, тест `./mvnw -pl security test -Dtest=PartnerJwksTest` (resource server с JWKS)
+
 Что даёт эта конфигурация, что проверяется автоматически и чего не хватает?
 ```yaml
 spring:
@@ -263,6 +308,9 @@ spring:
 ```
 
 ### 16. [Баг] Method security и self-invocation
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Service
 class DocumentService {
@@ -277,6 +325,9 @@ class DocumentService {
 Сработает ли проверка при вызове `getForUser`? Почему? Как исправить? Чем `@PreAuthorize` отличается от `@PostAuthorize` и `@PostFilter`, и почему `@PostFilter` на списке из 100 000 записей — плохая идея?
 
 ### 17. [Баг] BOLA / IDOR
+
+**Где решать:** модуль `security`, файл `security/src/main/java/dev/novera/trainer/security/order/OrderAuthorizationManager.java`, метод `check()`, тест `./mvnw -pl security test -Dtest=SecurityApiTest` (доступ только владельцу или ADMIN)
+
 ```java
 @GetMapping("/api/invoices/{id}")
 InvoiceDto get(@PathVariable long id) {
@@ -293,9 +344,15 @@ UserDto update(@RequestBody User patch, @AuthenticationPrincipal Jwt jwt) {
 Какие пункты OWASP API Top 10 здесь нарушены? Как исправить системно, а не точечно?
 
 ### 18. [Открытый] RBAC vs ABAC (и ReBAC)
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Объясните модели и приведите пример правила, которое плохо выражается ролями. Где хранить правила и как их тестировать? Что такое ReBAC (Zanzibar-подобные системы: OpenFGA, SpiceDB)?
 
 ### 19. [Баг] CORS
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 @Bean
 CorsConfigurationSource cors() {
@@ -312,32 +369,59 @@ CorsConfigurationSource cors() {
 Почему это опасно, хотя `allowedOrigins("*")` с credentials Spring запрещает? Как правильно?
 
 ### 20. [Открытый] Межсервисная аутентификация
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Сравните: общий API-ключ, mTLS, client credentials JWT, token exchange, service mesh (SPIFFE/SPIRE, Istio). Что значит «zero trust» внутри кластера? Как передать идентичность пользователя вглубь цепочки сервисов и не дать сервису B злоупотребить токеном?
 
 ### 21. [Открытый] Секреты
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Где хранить пароль к БД и ключ API LLM-провайдера? Почему Kubernetes Secret ≠ шифрование? Vault (динамические секреты), External Secrets Operator, облачные KMS/Secret Manager. Что делать, если секрет попал в git?
 
 ### 22. [Открытый] Rate limiting и защита логина
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Как защитить `/login` и дорогие эндпоинты (LLM, отчёты)? Per-IP vs per-user vs per-tenant лимиты, Bucket4j/Redis, шлюз. Что такое credential stuffing и почему одного rate limit мало? Как не превратить блокировку аккаунта в DoS для пользователя?
 
 ### 23. [Баг] SSRF через вебхуки и LLM-инструмент
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Пользователь задаёт URL вебхука, а AI-агент имеет инструмент `fetchUrl(url)`. Что может пойти не так (подсказка: `http://169.254.169.254/`, `http://localhost:8080/actuator`, DNS rebinding, редиректы)? Как защищаться?
 
 ## Уровень 3 — глубина
 
 ### 24. [Открытый] OWASP Top 10:2025
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Назовите категории и для каждой приведите пример из Spring/Java-бэкенда и меру. Что изменилось относительно 2021?
 
 ### 25. [Открытый] Безопасность LLM-приложений
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Prompt injection (прямая и непрямая), утечка системного промпта и данных, эксфильтрация, excessive agency, небезопасная обработка вывода модели (XSS, SQL из ответа модели), отравление RAG-базы, unbounded consumption. Сопоставьте с OWASP Top 10 for LLM Applications и предложите архитектурные меры для ассистента, который читает почту пользователя и умеет отправлять письма.
 
 ### 26. [Дизайн] Аутентификация для SPA + микросервисов
+
+**Где решать:** устно или на бумаге, схема + компромиссы
+
 React SPA, шлюз, 6 сервисов на Spring Boot, Keycloak, Kafka между сервисами. Спроектируйте: где хранятся токены браузера, какой flow, как токен проверяют сервисы, как передаётся идентичность через Kafka, как работает logout, как реализовать «админ видит только своего тенанта».
 
 ### 27. [Дожим] «JWT — это безопасно?»
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 «Почему JWT, а не сессии?» → «Как отозвать?» → «Где хранить в браузере?» → «А если XSS?» → «Тогда зачем вообще JWT для браузера?»
 
 ### 28. [Дожим] Утечка ключа подписи
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 «Приватный ключ, которым ваш auth-сервер подписывает токены, оказался в публичном репозитории. Ваши действия по минутам.»
 
 ---

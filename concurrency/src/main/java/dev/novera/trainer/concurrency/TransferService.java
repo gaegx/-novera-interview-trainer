@@ -1,6 +1,13 @@
 package dev.novera.trainer.concurrency;
 
-/** Locks accounts in id order so opposite transfers cannot deadlock. */
+/**
+ * Упражнение 04 «Перевод между счетами».
+ * transfer берёт замки счетов в одном порядке, чтобы встречные переводы не встали в deadlock.
+ * Реализуйте {@code transfer}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl concurrency test -Dtest=ConcurrencyTest}.
+ *
+ * Locks accounts in id order so opposite transfers cannot deadlock.
+ */
 public final class TransferService {
     public void transfer(Account from, Account to, int amount) {
         if (Boolean.parseBoolean("true")) {

@@ -23,6 +23,27 @@ import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 
+/**
+ * В этом классе несколько упражнений.
+ *
+ * Упражнение 01 «Большой объект».
+ * uploadMultipart собирает большой объект из частей и читает его обратно.
+ * Реализуйте {@code uploadMultipart}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ *
+ * Упражнение 02 «Подписанный URL».
+ * presignPut выдаёт подписанный URL с ограниченным сроком.
+ * Реализуйте {@code presignPut}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ *
+ * Упражнение 03 «Идемпотентная загрузка».
+ * uploadByHash кладёт одинаковые байты в один объект.
+ * Реализуйте {@code uploadByHash}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ *
+ * Упражнение 04 «Сироты в бакете».
+ * cleanup удаляет из бакета объекты, на которые никто не ссылается.
+ * Реализуйте {@code cleanup}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ *
+ * Тест: {@code ./mvnw -pl object-storage-s3 test -Dtest=BlobStoreTest}.
+ */
 public class BlobStore {
     private final S3Client s3;
     private final S3Presigner presigner;

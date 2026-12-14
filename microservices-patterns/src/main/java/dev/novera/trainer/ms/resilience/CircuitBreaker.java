@@ -5,7 +5,14 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.function.Supplier;
 
-/** Small explicit breaker. Resilience4j is the library equivalent; the states are the point. */
+/**
+ * Упражнение 06 «Состояния breaker».
+ * call переключает breaker: closed, open, half-open — по часам из теста.
+ * Реализуйте {@code call}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl microservices-patterns test -Dtest=MicroservicePatternTest}.
+ *
+ * Small explicit breaker. Resilience4j is the library equivalent; the states are the point.
+ */
 public final class CircuitBreaker {
     public enum State { CLOSED, OPEN, HALF_OPEN }
 

@@ -4,6 +4,44 @@
 
 Упражнения в `exercises/`. Эталон — ветка `solutions`.
 
+У каждого упражнения ниже есть блок «Где решать».
+
+## 01. Token bucket
+
+Условие: [exercises/01-token-bucket](exercises/01-token-bucket/).
+
+### Где решать
+
+- Файл: `system-design-katas/src/main/java/dev/novera/trainer/kata/TokenBucket.java`
+- Класс: `TokenBucket`
+- Методы: `tryAcquire` — бросает `UnsupportedOperationException("exercise")`
+- Тест: `KataTest`
+- Команда: `./mvnw -pl system-design-katas test -Dtest=KataTest`
+
+## 02. Билеты без двойной продажи
+
+Условие: [exercises/02-ticket-office](exercises/02-ticket-office/).
+
+### Где решать
+
+- Файл: `system-design-katas/src/main/java/dev/novera/trainer/kata/TicketOffice.java`
+- Класс: `TicketOffice`
+- Методы: `book` — бросает `UnsupportedOperationException("exercise")`
+- Тест: `KataTest`
+- Команда: `./mvnw -pl system-design-katas test -Dtest=KataTest`
+
+## 03. Кэш идемпотентности
+
+Условие: [exercises/03-idempotency-store](exercises/03-idempotency-store/).
+
+### Где решать
+
+- Файл: `system-design-katas/src/main/java/dev/novera/trainer/kata/IdempotencyStore.java`
+- Класс: `IdempotencyStore`
+- Методы: `execute` — бросает `UnsupportedOperationException("exercise")`
+- Тест: `KataTest`
+- Команда: `./mvnw -pl system-design-katas test -Dtest=KataTest`
+
 ## Вопросы по дизайну AI-систем
 
 Ответы пишите себе внизу файла, код тесты не проверяют. Это часть каты, не «лишний README».

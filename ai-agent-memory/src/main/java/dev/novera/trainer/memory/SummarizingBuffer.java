@@ -4,6 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * Упражнение 02 «Сжатие фейковой моделью».
+ * compress заменяет выпавшие реплики одним summary фейковой модели и держит хвост дословно.
+ * Реализуйте {@code compress}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-agent-memory test -Dtest=AgentMemoryTest}.
+ *
  * When history exceeds the budget, older non-system turns are replaced by one SUMMARY message
  * produced by a (possibly fake) LLM. The newest turns that still fit stay verbatim.
  * Several short messages cost more framing tokens than one summary, which is why this helps.

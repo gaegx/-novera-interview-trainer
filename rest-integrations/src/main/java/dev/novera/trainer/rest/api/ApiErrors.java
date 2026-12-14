@@ -12,6 +12,13 @@ import java.net.URI;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Упражнение 04 «RFC 7807».
+ * notFound отдаёт ошибку как ProblemDetail (RFC 7807).
+ * Реализуйте {@code notFound}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Заглушки {@code UnsupportedOperationException("exercise")} нет: {@code conflict}, {@code validation}.
+ * Тест: {@code ./mvnw -pl rest-integrations test -Dtest=RestIntegrationTest}.
+ */
 @RestControllerAdvice
 public class ApiErrors {
     @ExceptionHandler(PaymentNotFoundException.class)

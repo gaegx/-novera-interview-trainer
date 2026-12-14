@@ -5,7 +5,14 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** Timestamped episodes (tool calls, outcomes). Retrieve by time range or by similarity, and forget old ones. */
+/**
+ * Упражнение 04 «Эпизоды».
+ * record хранит эпизоды: порядок по времени, похожие по тексту, старые удаляются.
+ * Реализуйте {@code record}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-agent-memory test -Dtest=AgentMemoryTest}.
+ *
+ * Timestamped episodes (tool calls, outcomes). Retrieve by time range or by similarity, and forget old ones.
+ */
 public final class EpisodicMemory {
     private final DeterministicEmbedder embedder;
     private final List<Stored> episodes = new ArrayList<>();

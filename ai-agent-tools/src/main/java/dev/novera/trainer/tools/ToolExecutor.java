@@ -5,6 +5,11 @@ import static dev.novera.trainer.tools.ToolExceptions.ToolTransientException;
 import static dev.novera.trainer.tools.ToolExceptions.UnknownToolException;
 
 /**
+ * Упражнение 02 «Ретраи и ошибки аргументов».
+ * execute повторяет временные ошибки инструмента и не ретраит неверные аргументы.
+ * Реализуйте {@code execute}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-agent-tools test -Dtest=AgentToolsTest}.
+ *
  * Retries only transient tool failures. Validation and unknown-tool errors are returned
  * to the model as observations so the loop can recover instead of crashing.
  */

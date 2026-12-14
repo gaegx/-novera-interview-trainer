@@ -4,6 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * Упражнение 01 «Окно и бюджет токенов».
+ * window оставляет system и самые новые реплики, которые влезают в бюджет токенов.
+ * Реализуйте {@code window}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-agent-memory test -Dtest=AgentMemoryTest}.
+ *
  * Keeps the system message (if any) and the newest turns that still fit the token budget.
  * Older turns fall off the sliding window. The system message is never dropped, even if it
  * alone exceeds the budget — the caller can see that via {@link TokenCounter#count}.

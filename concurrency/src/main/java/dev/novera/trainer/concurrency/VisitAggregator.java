@@ -7,7 +7,14 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/** Records visits from many tasks. The publish step must not lose updates. */
+/**
+ * Упражнение 01 «Потерянные обновления из пула потоков».
+ * record не теряет визиты, когда задачи из пула проходят одну точку.
+ * Реализуйте {@code record}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl concurrency test -Dtest=ConcurrencyTest}.
+ *
+ * Records visits from many tasks. The publish step must not lose updates.
+ */
 public final class VisitAggregator {
     private final List<String> visits = Collections.synchronizedList(new ArrayList<>());
     private final AtomicInteger count = new AtomicInteger();

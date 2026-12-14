@@ -2,6 +2,12 @@ package dev.novera.trainer.kata;
 
 import java.util.Optional;
 
+/**
+ * Упражнение 02 «Билеты без двойной продажи».
+ * book отдаёт место только одному пользователю, даже при гонке.
+ * Реализуйте {@code book}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl system-design-katas test -Dtest=KataTest}.
+ */
 public final class TicketOffice {
     private final String[] holders;
 

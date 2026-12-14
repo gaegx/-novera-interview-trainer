@@ -5,7 +5,14 @@ import java.time.Instant;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
-/** Caches a successful result for a key until the TTL, including under concurrent callers. */
+/**
+ * Упражнение 03 «Кэш идемпотентности».
+ * execute выполняет действие один раз, пока не истечёт TTL, в том числе при параллельных вызовах.
+ * Реализуйте {@code execute}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl system-design-katas test -Dtest=KataTest}.
+ *
+ * Caches a successful result for a key until the TTL, including under concurrent callers.
+ */
 public final class IdempotencyStore {
     private final ConcurrentHashMap<String, Object> locks = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Entry> entries = new ConcurrentHashMap<>();

@@ -4,6 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * Упражнение 01 «Нарезка текста».
+ * chunk режет текст по бюджету символов и перекрывает соседние куски.
+ * Реализуйте {@code chunk}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-rag test -Dtest=RagTest}.
+ *
  * Chunks text on a character budget. Prefers a space boundary. The next chunk starts
  * {@code overlap} characters before the previous cut, and always moves forward.
  */

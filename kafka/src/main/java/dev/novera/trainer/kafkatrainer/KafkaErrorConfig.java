@@ -11,6 +11,13 @@ import org.springframework.kafka.listener.DeadLetterPublishingRecoverer;
 import org.springframework.kafka.listener.DefaultErrorHandler;
 import org.springframework.util.backoff.FixedBackOff;
 
+/**
+ * Упражнение 03 «Повтор и dead letter».
+ * Сообщение с fail:true после коротких ретраев попадает в payments.DLT, обычное применяется один раз.
+ * Заглушки {@code UnsupportedOperationException("exercise")} нет: {@code kafkaListenerContainerFactory}.
+ * Слушатели PaymentListener.onPayment и PaymentListener.onDead заглушки не содержат.
+ * Тест: {@code ./mvnw -pl kafka test -Dtest=KafkaTrainerTest}.
+ */
 @Configuration
 public class KafkaErrorConfig {
     @Bean

@@ -22,6 +22,14 @@ import java.security.MessageDigest;
 import java.util.HexFormat;
 import java.util.Optional;
 
+/*
+ * Упражнение 01 «Idempotency-Key».
+ * charge по одному Idempotency-Key возвращает тот же ответ, конфликтует при другом теле и схлопывает параллельные вызовы.
+ * Меняйте класс PaymentService, метод charge:
+ * сейчас там заглушка UnsupportedOperationException("exercise").
+ * Тест: ./mvnw -pl rest-integrations test -Dtest=RestIntegrationTest
+ */
+
 @Entity
 @Table(name = "payment_row")
 class PaymentRow {
@@ -130,6 +138,12 @@ class PaymentController {
     }
 }
 
+/**
+ * Упражнение 01 «Idempotency-Key».
+ * charge по одному Idempotency-Key возвращает тот же ответ, конфликтует при другом теле и схлопывает параллельные вызовы.
+ * Реализуйте {@code charge}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl rest-integrations test -Dtest=RestIntegrationTest}.
+ */
 @org.springframework.stereotype.Service
 class PaymentService {
     private final PaymentTx tx;

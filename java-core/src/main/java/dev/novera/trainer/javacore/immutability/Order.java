@@ -4,6 +4,12 @@ import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Упражнение 03 «Защитное копирование».
+ * Конструктор копирует список и дату: снаружи их потом нельзя изменить.
+ * Реализуйте {@code Order(String, List<String>, Date)}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl java-core test -Dtest=OrderImmutabilityTest}.
+ */
 public final class Order {
     private final String id;
     private final List<String> items;

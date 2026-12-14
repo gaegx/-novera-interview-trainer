@@ -234,9 +234,15 @@ record Square(double a) implements Shape {}
 ## Уровень 1 — база
 
 ### 1. [Открытый] Контракт equals/hashCode
+
+**Где решать:** модуль `java-core`, файлы `java-core/src/main/java/dev/novera/trainer/javacore/equals/Money.java` и `java-core/src/main/java/dev/novera/trainer/javacore/equals/ProfileDirectory.java`, метод `put()` в `ProfileDirectory`, а в `Money` — `equals()` и `hashCode()`, тест `./mvnw -pl java-core test -Dtest=MoneyAndDirectoryTest`
+
 Сформулируйте контракт `equals` и `hashCode`. Что конкретно произойдёт, если класс `Ticket` переопределяет только `equals` (по полю `id`), и вы положите в `HashSet` два разных объекта с одинаковым `id`?
 
 ### 2. [Код] String pool
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 String a = "hi";
 String b = "h" + "i";
@@ -253,6 +259,9 @@ System.out.println(a == c.intern());
 ```
 
 ### 3. [Код] Autoboxing и кэш Integer
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 Integer x = 127, y = 127;
 Integer p = 128, q = 128;
@@ -267,6 +276,9 @@ int k = n;   // (*)
 Что выведут строки и что произойдёт в строке `(*)`?
 
 ### 4. [Код] finally и return
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 static int f() {
     int x = 1;
@@ -280,6 +292,9 @@ static int g() {
 ```
 
 ### 5. [Тест] Исключения
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Какие утверждения верны?
 - A) `RuntimeException` и её наследники — unchecked; компилятор не требует их объявлять.
 - B) `Error` — это checked-исключение.
@@ -288,9 +303,15 @@ static int g() {
 - E) `catch (Exception e)` поймает `OutOfMemoryError`.
 
 ### 6. [Открытый] ArrayList vs LinkedList
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Сравните сложность операций. Почему на практике `LinkedList` почти никогда не выигрывает, даже при вставках в середину?
 
 ### 7. [Код] Удаление в foreach
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 List<Integer> list = new ArrayList<>(List.of(1, 2, 3));
 for (Integer i : list) {
@@ -301,6 +322,9 @@ System.out.println(list);
 А если заменить условие на `i == 1`? Почему результат разный? Как удалять правильно?
 
 ### 8. [Тест] Неизменяемые списки (ловушки)
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Что произойдёт в каждой строке?
 ```java
 List<Integer> a = Arrays.asList(1, 2, 3);
@@ -314,6 +338,9 @@ c.add(3);                // (5)
 ```
 
 ### 9. [Тест] Фичи Java 17
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Какие из возможностей являются **стандартными (не preview)** в Java 17?
 - A) records
 - B) sealed classes
@@ -325,9 +352,15 @@ c.add(3);                // (5)
 ## Уровень 2 — middle
 
 ### 10. [Открытый] HashMap изнутри
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Расскажите, что происходит при `map.put(key, value)` в `HashMap` (Java 8+): вычисление хэша, выбор корзины, коллизии, resize, treeify. Почему ёмкость — степень двойки?
 
 ### 11. [Код] Изменяемый ключ
+
+**Где решать:** модуль `java-core`, файл `java-core/src/main/java/dev/novera/trainer/javacore/equals/ProfileDirectory.java`, метод `put()`, тест `./mvnw -pl java-core test -Dtest=MoneyAndDirectoryTest` (изменяемый ключ в HashMap)
+
 ```java
 class Key {
     int id;
@@ -345,12 +378,21 @@ System.out.println(m.size());
 ```
 
 ### 12. [Дожим] HashMap: O(1)?
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 «`get` в HashMap — O(1)?» → «А в худшем случае?» → «Что изменилось в Java 8?» → «Почему порог 8, а не 2?» → «Почему бы не хранить всегда дерево?» → «Что если ключи не `Comparable`?»
 
 ### 13. [Открытый] HashMap и многопоточность
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Что может сломаться, если несколько потоков пишут в обычный `HashMap`? Чем отличалась проблема в Java 7 и Java 8? Чем заменить?
 
 ### 14. [Код] TreeSet и компаратор
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 Set<String> s = new TreeSet<>(Comparator.comparingInt(String::length));
 s.add("ab"); s.add("cd"); s.add("xyz");
@@ -359,6 +401,9 @@ System.out.println(s.contains("zz"));
 ```
 
 ### 15. [Баг] Компаратор через вычитание
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 List<Integer> nums = new ArrayList<>(List.of(Integer.MIN_VALUE, 1, 0));
 nums.sort((a, b) -> a - b);
@@ -367,6 +412,9 @@ System.out.println(nums);
 Найдите ошибку и объясните последствия (включая возможное исключение в TimSort на больших данных).
 
 ### 16. [Код] record и «неизменяемость»
+
+**Где решать:** модуль `java-core`, файл `java-core/src/main/java/dev/novera/trainer/javacore/immutability/Order.java`, метод `конструктор `Order(...)` и геттеры `items()` / `createdAt()``, тест `./mvnw -pl java-core test -Dtest=OrderImmutabilityTest` (защитное копирование)
+
 ```java
 record Order(String id, List<String> items) {
     Order {
@@ -382,6 +430,9 @@ System.out.println(o.equals(new Order("42", List.of("seat-1", "seat-2"))));
 Что выведет? Как сделать record по-настоящему неизменяемым? Что record генерирует, чего в нём нельзя?
 
 ### 17. [Код] Generics и PECS
+
+**Где решать:** модуль `java-core`, файл `java-core/src/main/java/dev/novera/trainer/javacore/generics/CollectionOps.java`, `java-core/src/main/java/dev/novera/trainer/javacore/generics/Stack.java`, метод `copy()`, `countMatching()`, `pushAll()`, `popAll()`, тест `./mvnw -pl java-core test -Dtest=PecsTest`
+
 Какие строки не скомпилируются и почему?
 ```java
 List<Integer> ints = new ArrayList<>();
@@ -396,6 +447,9 @@ Integer i = sup.get(0);                   // (7)
 Объясните PECS и type erasure: почему нельзя `new T()` и `instanceof List<String>`?
 
 ### 18. [Код] Ленивость стримов и Collectors.toMap
+
+**Где решать:** модуль `java-core`, файл `java-core/src/main/java/dev/novera/trainer/javacore/streams/OrderAnalytics.java`, метод `revenueByCategory()`, `namesByStock()`, тест `./mvnw -pl java-core test -Dtest=OrderAnalyticsTest` (Collectors.toMap с merge)
+
 ```java
 Stream<String> st = Stream.of("a", "bb", "cc").peek(System.out::println);
 System.out.println("--");
@@ -405,6 +459,9 @@ Map<Integer, String> m = Stream.of("a", "bb", "cc")
 Что выведется до `--`? Что произойдёт во второй части? Как починить? Что будет при повторном использовании `st`?
 
 ### 19. [Код] Optional.orElse vs orElseGet
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 static String load() { System.out.println("DB call"); return "fromDb"; }
 Optional<String> cached = Optional.of("cached");
@@ -414,6 +471,9 @@ String r2 = cached.orElseGet(() -> load());
 Сколько раз напечатается `DB call`? Какие ещё антипаттерны с `Optional` вы знаете?
 
 ### 20. [Код] BigDecimal для денег
+
+**Где решать:** модуль `java-core`, файл `java-core/src/main/java/dev/novera/trainer/javacore/equals/Money.java`, метод `конструктор `Money(...)``, `equals()`, `hashCode()`, тест `./mvnw -pl java-core test -Dtest=MoneyAndDirectoryTest` (BigDecimal и scale)
+
 ```java
 System.out.println(new BigDecimal(0.1));
 System.out.println(BigDecimal.valueOf(0.1));
@@ -427,9 +487,15 @@ System.out.println(set.size());
 ## Уровень 3 — глубина
 
 ### 21. [Дизайн] LRU-кэш
+
+**Где решать:** устно или на бумаге, схема + компромиссы
+
 Реализуйте LRU-кэш на 1000 элементов для справочника тарифов за 5 минут. Затем: как сделать его потокобезопасным и что вы потеряете в производительности?
 
 ### 22. [Баг] Симметрия equals
+
+**Где решать:** модуль `java-core`, файл `java-core/src/main/java/dev/novera/trainer/javacore/equals/Money.java`, метод `equals()`, `hashCode()`, тест `./mvnw -pl java-core test -Dtest=MoneyAndDirectoryTest` (контракт equals/hashCode, сама иерархия Point/ColorPoint — на бумаге)
+
 ```java
 class Point {
     final int x, y;
@@ -452,6 +518,9 @@ class ColorPoint extends Point {
 Какое свойство контракта нарушено? Чем это грозит в коллекциях? Варианты решения?
 
 ### 23. [Баг] Утечка памяти в «кэше»
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 class RequestKey {
     final String userId; final String route;
@@ -467,12 +536,21 @@ class RateCache {
 Сервис через сутки падает с `OutOfMemoryError`. Найдите минимум три проблемы.
 
 ### 24. [Открытый] hashCode = константа
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Класс возвращает `hashCode() { return 42; }`. Корректно ли это? Как поведёт себя HashMap на 100 000 ключах до Java 8 и после? Как на это влияет `Comparable` у ключа?
 
 ### 25. [Открытый] Конкатенация строк
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Что делает компилятор с `s = a + b + c` в Java 9+? Почему `s += x` в цикле на 100 000 итераций всё ещё плохо? Когда `StringBuilder` не нужен?
 
 ### 26. [Дожим] sealed + pattern matching в доменной модели
+
+**Где решать:** модуль `java-core`, файл `java-core/src/main/java/dev/novera/trainer/javacore/patterns/PaymentCalculator.java`, методы `captured()` и `label()`, тест `./mvnw -pl java-core test -Dtest=PaymentCalculatorTest`
+
 У вас есть результат обработки билета: `Success`, `Rejected(reason)`, `Retry(after)`. Смоделируйте его на Java 17. Интервьюер дожимает: «Чем sealed лучше enum здесь?» → «Что даст компилятор при добавлении нового подтипа?» → «Как это выглядит в Java 21 и что из этого preview в 17?»
 
 ---

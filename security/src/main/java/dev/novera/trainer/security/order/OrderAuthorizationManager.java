@@ -12,6 +12,11 @@ import org.springframework.stereotype.Component;
 import java.util.function.Supplier;
 
 /**
+ * Упражнение 04 «AuthorizationManager».
+ * check пускает ADMIN или владельца заказа и запрещает чужой заказ.
+ * Реализуйте {@code check}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl security test -Dtest=SecurityApiTest}.
+ *
  * ABAC: the caller may read an order when they are ADMIN or the order owner.
  * Identity comes from the JWT {@code uid} claim, not from a role alone.
  */

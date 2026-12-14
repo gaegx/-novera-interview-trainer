@@ -13,6 +13,12 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+/**
+ * Упражнение 02 «Таймаут, ретраи, breaker».
+ * getProduct ограничивает вызов таймаутом, повторяет сбои и открывает circuit breaker.
+ * Реализуйте {@code getProduct}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl rest-integrations test -Dtest=RestIntegrationTest}.
+ */
 public class CatalogClient {
     private final RestClient http;
     private final Retry retry;

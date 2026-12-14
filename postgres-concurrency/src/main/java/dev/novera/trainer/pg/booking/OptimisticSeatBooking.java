@@ -3,6 +3,12 @@ package dev.novera.trainer.pg.booking;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 
+/**
+ * Упражнение 01 «Три фикса брони места».
+ * book занимает место оптимистической версией, без row lock, победитель один.
+ * Реализуйте {@code book}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl postgres-concurrency test -Dtest=PostgresConcurrencyTest}.
+ */
 @Service
 public class OptimisticSeatBooking {
     private final OptimisticSeatTx tx;

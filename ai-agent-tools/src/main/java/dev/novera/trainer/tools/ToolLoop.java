@@ -6,6 +6,11 @@ import java.util.List;
 import static dev.novera.trainer.tools.ToolExceptions.MaxStepsExceededException;
 
 /**
+ * Упражнение 01 «Цикл и предел шагов».
+ * run останавливается после maxSteps и на удачном пути возвращает финальный ответ.
+ * Реализуйте {@code run}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-agent-tools test -Dtest=AgentToolsTest}.
+ *
  * Model proposes a tool call or a final answer. Hard stop after {@code maxSteps} tool calls
  * so a model that always requests tools cannot loop forever.
  */

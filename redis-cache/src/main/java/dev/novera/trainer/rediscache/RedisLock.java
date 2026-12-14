@@ -8,6 +8,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Упражнение 03 «TTL и fencing».
+ * tryLock отпускает лок только со своим токеном, а запись со старым fence отклоняется.
+ * Реализуйте {@code tryLock}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl redis-cache test -Dtest=RedisCacheTest}.
+ */
 public class RedisLock {
     private final StringRedisTemplate redis;
 

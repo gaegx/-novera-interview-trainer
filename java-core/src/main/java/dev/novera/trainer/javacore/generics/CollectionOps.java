@@ -4,6 +4,12 @@ import java.util.Collection;
 import java.util.List;
 import java.util.function.Predicate;
 
+/**
+ * Упражнение 02 «PECS: copy и Stack».
+ * copy переносит элементы из producer в consumer, countMatching принимает Predicate супер-типа.
+ * Реализуйте {@code copy}, {@code countMatching}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl java-core test -Dtest=PecsTest}.
+ */
 public final class CollectionOps {
     private CollectionOps() {
     }

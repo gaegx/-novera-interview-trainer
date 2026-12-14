@@ -8,6 +8,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Упражнение 05 «JSON модели и один ремонт».
+ * parse принимает JSON решения и чинит сломанный ответ модели один раз.
+ * Реализуйте {@code parse}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-rag test -Dtest=RagTest}.
+ */
 public final class StructuredOutputParser {
     private static final Set<String> DECISIONS = Set.of("APPROVE", "DECLINE", "REVIEW");
     private final ObjectMapper mapper = new ObjectMapper();

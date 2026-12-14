@@ -200,6 +200,9 @@ finally { ctx.remove(); }
 ## Уровень 1 — база
 
 ### 1. [Код] run() vs start()
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 Thread t = new Thread(() ->
         System.out.println("in " + Thread.currentThread().getName()), "worker");
@@ -211,6 +214,9 @@ t.start(); // (*)
 Что выведется? Что будет в строке `(*)`?
 
 ### 2. [Код] volatile-счётчик
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 class Counter {
     private volatile int value;
@@ -222,9 +228,15 @@ class Counter {
 Сколько будет в `get()`? Почему `volatile` не помог? Три способа исправить.
 
 ### 3. [Открытый] synchronized
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 На каком объекте берётся монитор у `synchronized void a()`, `static synchronized void b()`, `synchronized (this)`? Что такое реентерабельность и зачем она нужна? Блокируют ли друг друга `a()` и `b()`?
 
 ### 4. [Тест] happens-before
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Какие пары **гарантируют** happens-before?
 - A) Запись в `volatile`-поле → последующее чтение того же поля другим потоком.
 - B) `unlock` монитора → последующий `lock` **того же** монитора.
@@ -234,6 +246,9 @@ class Counter {
 - F) Запись в обычное поле → чтение его же через `Thread.sleep(100)` в другом потоке.
 
 ### 5. [Баг] Результаты из пула (слабое место)
+
+**Где решать:** модуль `concurrency`, файл `concurrency/src/main/java/dev/novera/trainer/concurrency/VisitAggregator.java`, метод `record()`, тест `./mvnw -pl concurrency test -Dtest=ConcurrencyTest` (та же гонка ArrayList + пул потоков)
+
 ```java
 List<Integer> results = new ArrayList<>();
 ExecutorService pool = Executors.newFixedThreadPool(8);
@@ -247,6 +262,9 @@ System.out.println(results.size());
 Найдите **все** проблемы. Что напечатается? Почему в логах может не быть ни одного исключения, хотя внутри `ArrayList` они были? Предложите 3 исправления и выберите лучшее.
 
 ### 6. [Код] submit vs execute: куда деваются исключения
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 ExecutorService ex = Executors.newSingleThreadExecutor();
 ex.submit(() -> { throw new RuntimeException("lost"); });
@@ -256,11 +274,17 @@ ex.shutdown();
 Что появится в консоли? Почему?
 
 ### 7. [Открытый] Корректное завершение пула
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Чем отличаются `shutdown()`, `shutdownNow()`, `awaitTermination()`? Напишите правильный шаблон остановки пула при остановке приложения. Что делает `shutdownNow` с уже выполняющимися задачами?
 
 ## Уровень 2 — middle
 
 ### 8. [Баг] Double-checked locking
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 class Config {
     private static Config instance;
@@ -279,9 +303,15 @@ class Config {
 Что не так с точки зрения JMM? Спасает ли здесь то, что `props` — `final`? Как исправить (2 способа)?
 
 ### 9. [Открытый] CAS, Atomic*, LongAdder
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Как работает `AtomicInteger.incrementAndGet()`? Что такое проблема ABA и когда она реально важна? Когда `LongAdder` лучше `AtomicLong` и чем он платит?
 
 ### 10. [Баг] check-then-act на ConcurrentHashMap
+
+**Где решать:** модуль `concurrency`, файл `concurrency/src/main/java/dev/novera/trainer/concurrency/LoadingCache.java`, метод `get()`, тест `./mvnw -pl concurrency test -Dtest=ConcurrencyTest` (check-then-act и computeIfAbsent)
+
 ```java
 ConcurrentHashMap<String, Integer> counts = new ConcurrentHashMap<>();
 ConcurrentHashMap<String, Session> sessions = new ConcurrentHashMap<>();
@@ -298,6 +328,9 @@ Session session(String user) {
 «Это же ConcurrentHashMap, он потокобезопасный!» — почему код всё равно с гонками? Исправьте. Какие ограничения у функции в `computeIfAbsent`?
 
 ### 11. [Тест] ThreadPoolExecutor
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 `new ThreadPoolExecutor(4, 16, 60, SECONDS, new LinkedBlockingQueue<>())`. Пришло 1000 задач одновременно. Сколько будет потоков?
 - A) 16 — пул вырастет до максимума.
 - B) 4 — остальные задачи встанут в неограниченную очередь.
@@ -307,6 +340,9 @@ Session session(String user) {
 Дожим: в каком порядке TPE выбирает «создать поток / поставить в очередь / отклонить»? Чем опасны `Executors.newFixedThreadPool` и `newCachedThreadPool`? Что такое `CallerRunsPolicy`?
 
 ### 12. [Код] Исключения в CompletableFuture (слабое место)
+
+**Где решать:** модуль `concurrency`, файл `concurrency/src/main/java/dev/novera/trainer/concurrency/FanOutFetcher.java`, метод `fetchAll()`, тест `./mvnw -pl concurrency test -Dtest=ConcurrencyTest` (ошибки и таймауты в CompletableFuture)
+
 ```java
 CompletableFuture<Integer> cf = CompletableFuture
         .supplyAsync(() -> 10)
@@ -322,6 +358,9 @@ System.out.println(cf.join());
 Что напечатается и в каком порядке? Напечатается ли `step2`? Какой класс исключения увидит `exceptionally`?
 
 ### 13. [Код] get vs join, whenComplete не «лечит»
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 CompletableFuture<Integer> f = CompletableFuture
         .supplyAsync(() -> 1)
@@ -333,15 +372,27 @@ try { f.join(); } catch (CompletionException e) { System.out.println("join: " + 
 Что выведется? Чем различаются `exceptionally`, `handle`, `whenComplete`? Что будет, если вообще никто не вызовет `join/get` у упавшего future?
 
 ### 14. [Открытый] Где выполняются стадии CompletableFuture
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 В каком потоке выполнится `thenApply` — а `thenApplyAsync` без executor? Почему опасно делать блокирующие HTTP/JDBC-вызовы в `supplyAsync(() -> ...)` без второго аргумента? Как задать таймаут на стадию (Java 9+)?
 
 ### 15. [Дизайн] Параллельный вызов трёх сервисов
+
+**Где решать:** модуль `concurrency`, файл `concurrency/src/main/java/dev/novera/trainer/concurrency/FanOutFetcher.java`, метод `fetchAll()`, тест `./mvnw -pl concurrency test -Dtest=ConcurrencyTest` (fan-out с ошибкой и таймаутом на элемент)
+
 Для экрана заказа нужно параллельно получить: пользователя (200 мс), тарифы (300 мс), рекомендации от LLM (до 5 с, необязательны). Общий SLA — 1 с. Напишите код на `CompletableFuture`: обязательные данные должны быть, рекомендации — если успели, иначе пустой список.
 
 ### 16. [Открытый] ReentrantLock vs synchronized
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Что даёт `ReentrantLock`, чего нет у `synchronized`? Почему `unlock()` обязательно в `finally`? Что такое fair lock и почему по умолчанию он выключен? Когда `ReadWriteLock`/`StampedLock`?
 
 ### 17. [Баг] Дедлок при переводе
+
+**Где решать:** модуль `concurrency`, файл `concurrency/src/main/java/dev/novera/trainer/concurrency/TransferService.java`, метод `transfer()`, тест `./mvnw -pl concurrency test -Dtest=ConcurrencyTest`
+
 ```java
 void transfer(Account from, Account to, long amount) {
     synchronized (from) {
@@ -355,9 +406,15 @@ void transfer(Account from, Account to, long amount) {
 Как получить дедлок? 4 условия Коффмана. Два способа исправить. Как обнаружить дедлок в проде?
 
 ### 18. [Открытый] wait/notify
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Почему `wait()` вызывают в цикле `while`, а не в `if`? Почему `wait/notify` можно вызывать только под монитором? `notify` vs `notifyAll`? Что используют вместо этого в современном коде?
 
 ### 19. [Баг] ThreadLocal в пуле
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 private static final ThreadLocal<String> CURRENT_TENANT = new ThreadLocal<>();
 void handle(Request r) {
@@ -368,6 +425,9 @@ void handle(Request r) {
 Что пойдёт не так в Tomcat-пуле потоков? Как это связано с `MDC` в логах? Что с этим кодом будет при переходе на `CompletableFuture.supplyAsync` и на виртуальные потоки?
 
 ### 20. [Баг] Обработка InterruptedException
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 while (running) {
     try {
@@ -383,9 +443,15 @@ while (running) {
 ## Уровень 3 — глубина
 
 ### 21. [Открытый] Виртуальные потоки
+
+**Где решать:** модуль `concurrency`, файл `concurrency/src/main/java/dev/novera/trainer/concurrency/TaskRunner.java`, метод `run()`, тест `./mvnw -pl concurrency test -Dtest=ConcurrencyTest` (виртуальные потоки)
+
 Как устроены виртуальные потоки (Java 21)? Что такое carrier thread, mount/unmount, pinning? Почему их не нужно пулить? Как ограничить нагрузку на БД, если виртуальных потоков 10 000, а пул соединений 20? Что изменилось с pinning в Java 24? Есть ли смысл в Java 17-проекте?
 
 ### 22. [Тест] Синхронизаторы
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 Сопоставьте задачу и инструмент: `CountDownLatch`, `CyclicBarrier`, `Semaphore`, `Phaser`.
 1. Не более 10 одновременных вызовов внешнего API.
 2. Главный поток ждёт, пока 5 воркеров прогреют кэш (один раз).
@@ -393,6 +459,9 @@ while (running) {
 4. Динамическое число участников, многофазная обработка.
 
 ### 23. [Баг] SimpleDateFormat
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 private static final SimpleDateFormat FMT = new SimpleDateFormat("yyyy-MM-dd");
 String format(Date d) { return FMT.format(d); }
@@ -400,6 +469,9 @@ String format(Date d) { return FMT.format(d); }
 Почему в многопоточном сервисе это даёт «чужие» даты или `NumberFormatException`? Как правильно?
 
 ### 24. [Код] Parallel stream с побочным эффектом
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 ```java
 List<Integer> out = new ArrayList<>();
 IntStream.range(0, 10_000).parallel().forEach(out::add);
@@ -410,9 +482,15 @@ System.out.println(ok.size() + " " + ok.get(0));
 Что выведется? Где выполняется параллельный стрим и почему блокирующий IO в нём — плохая идея?
 
 ### 25. [Дизайн] Массовая обработка с лимитом
+
+**Где решать:** устно или на бумаге, схема + компромиссы
+
 Нужно обработать 10 000 билетов: для каждого вызвать внешний API (≈ 300 мс, лимит провайдера — 50 запросов/с и не более 20 одновременных), собрать результаты, неуспешные — в повторную обработку. Опишите решение: пул/семафор/rate limiter, таймауты, обработка ошибок, где хранить прогресс, что будет при рестарте приложения посередине.
 
 ### 26. [Дожим] Счётчик просмотров
+
+**Где решать:** в голове или на бумаге, код можно проверить в `jshell`
+
 «Нужно считать просмотры объявлений в сервисе» → «synchronized-метод?» → «а под 20k RPS?» → «у нас 6 инстансов» → «а если Redis упал?» → «нужна точность до единицы для биллинга?» Проведите рассуждение от одного JVM до кластера.
 
 ---

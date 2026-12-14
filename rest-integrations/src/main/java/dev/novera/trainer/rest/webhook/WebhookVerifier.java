@@ -15,6 +15,12 @@ import java.time.Clock;
 import java.time.Duration;
 import java.util.HexFormat;
 
+/**
+ * Упражнение 03 «Подпись вебхука».
+ * verify пускает только свежий вебхук с верной HMAC-подписью.
+ * Реализуйте {@code verify}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl rest-integrations test -Dtest=RestIntegrationTest}.
+ */
 public class WebhookVerifier {
     private final byte[] secret;
     private final Duration tolerance;

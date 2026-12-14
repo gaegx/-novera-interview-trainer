@@ -5,6 +5,11 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 
 /**
+ * Упражнение 06 «Инъекции и recall@k».
+ * inspect блокирует фразы инъекции и не смешивает системный текст с данными.
+ * Реализуйте {@code inspect}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-rag test -Dtest=RagTest}.
+ *
  * Treats retrieved text as data. Injection phrases and a forged closing delimiter are blocked.
  * The system section of {@link #buildPrompt} is exactly the caller-supplied system text.
  */

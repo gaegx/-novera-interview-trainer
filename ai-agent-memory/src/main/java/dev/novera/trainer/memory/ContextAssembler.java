@@ -4,6 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * Упражнение 05 «Сборка контекста».
+ * assemble собирает контекст и при нехватке бюджета первым выкидывает низкий приоритет, но не system.
+ * Реализуйте {@code assemble}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-agent-memory test -Dtest=AgentMemoryTest}.
+ *
  * Assembles a prompt under a token budget.
  * Order is fixed: system, summary, semantic memories, episodes, recent turns.
  * When over budget, drop episodes first (oldest), then the lowest-ranked semantic hits,

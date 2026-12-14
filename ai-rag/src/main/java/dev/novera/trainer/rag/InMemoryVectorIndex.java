@@ -4,6 +4,12 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Упражнение 02 «Косинус и порядок».
+ * search ставит документ с большим косинусом первым.
+ * Реализуйте {@code search}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl ai-rag test -Dtest=RagTest}.
+ */
 public final class InMemoryVectorIndex {
     private final DeterministicEmbedder embedder;
     private final List<Doc> docs = new ArrayList<>();

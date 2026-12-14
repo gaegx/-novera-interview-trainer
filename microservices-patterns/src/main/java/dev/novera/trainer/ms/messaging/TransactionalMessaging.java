@@ -11,6 +11,11 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /**
+ * Упражнение 03 «Транзакционные входящие и исходящие».
+ * place пишет исходящее в той же транзакции, что и бизнес-данные, а входящее применяет один раз.
+ * Реализуйте {@code place}. Сейчас там заглушка {@code UnsupportedOperationException("exercise")}.
+ * Тест: {@code ./mvnw -pl microservices-patterns test -Dtest=MicroservicePatternTest}.
+ *
  * Transactional outbox plus an inbox. The business row and the outbox row commit together.
  * A crash after send but before mark rolls the mark back, so the relay retries.
  * The consumer's inbox primary key makes that retry idempotent.
