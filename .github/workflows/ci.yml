@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+      - solutions
+      - "cursor/**"
+  pull_request:
+
+jobs:
+  compile-exercises:
+    name: Compile exercise tree
+    if: github.ref != 'refs/heads/solutions'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Compile main and test sources
+        run: ./mvnw -B -DskipTests compile test-compile
+
+  test-solutions:
+    name: Test reference solutions
+    if: github.ref == 'refs/heads/solutions'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Run the full test suite
+        run: ./mvnw -B test

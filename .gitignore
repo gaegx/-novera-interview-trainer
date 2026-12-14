@@ -1,0 +1,13 @@
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+*.log
+.DS_Store
+.testcontainers.properties
+.attach_pid*
+hs_err_pid*
+replay_pid*
